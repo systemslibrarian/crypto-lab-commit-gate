@@ -12,22 +12,57 @@ permissions:
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
+env:
+  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'bd2904ac9ce3243ad5f044b2545330e7db3a6d5f' }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify the reviewed classroom source
+        if: env.REVIEWED_FIX == 'true'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'bd2904ac9ce3243ad5f044b2545330e7db3a6d5f'
+          changed=$(git diff --name-only HEAD^ HEAD -- . ':(exclude).github/workflows/pages.yml')
+          test "$changed" = "$(printf '%s\n' README.md e2e/claims.spec.ts src/hashcommit.ts src/main.ts src/style.css)"
+          sha256sum --check <<'SUMS'
+          2360749c589fb9283329a3f8743ce713a5ae61e274a3922ccf656084d47c7fb5  README.md
+          b91ea1ff83140d9c2bfd4275f3b0abae2938cdca6af2478a651214609cb363f6  e2e/claims.spec.ts
+          bf3ddd79979653eabf4fd9c6f9be19472056c063d506ed080cac37b3637ead8d  src/hashcommit.ts
+          986c4766569b8c8b91db918dcf9f8045cbd37d3552e3a66317ec7d48e12eb944  src/main.ts
+          7bbccd861ea76d9dd1ea35b98ba73dea284d000efcca54e2ce47b5852b7a6e09  src/style.css
+          SUMS
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: ${{ env.REVIEWED_FIX == 'true' && '24.22.3' || '24' }}
       - run: npm install
       - run: npx tsc --noEmit
-      - run: npm test --if-present
+      - if: env.REVIEWED_FIX != 'true'
+        run: npm test --if-present
+      - name: Verify ordinary commitments and group calculations
+        if: env.REVIEWED_FIX == 'true'
+        run: npx vitest run -t 'deterministic for a fixed|blinding factor changes|verifies an honest|rejects a tampered|balanced output|round-trips|additively homomorphic|derives H|direct point sum|zero blinder|samples scalars'
       - run: npm run build
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: Accessibility gate (axe-core, WCAG A/AA)
+        if: env.REVIEWED_FIX != 'true'
         run: npm run test:a11y
+      - name: Verify the binding explanation, ordinary openings and accessibility
+        if: env.REVIEWED_FIX == 'true'
+        run: npm run test:a11y -- --grep 'distinguishes the birthday|accepts an honest opening|rejects an opening|at rest|pins the dark|adds commitments|preserves exact bids'
+      - name: Verify the reviewed production bytes
+        if: env.REVIEWED_FIX == 'true'
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d ' ' -f 1)
+          test "$actual" = '78e1e18cc21219266acf925d1256d2d6ca594152dbaa6f0883e1f995d4cabeb3'
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

@@ -192,46 +192,15 @@ const renderBiasViz = (viz: { zero: number; one: number } | null): string => {
     </figure>`;
 };
 
-const renderBindingMeter = (tries: number): string => {
+const renderBindingTally = (tries: number): string => {
   if (tries <= 0) {
     return '';
   }
-  // Collision work for a 256-bit hash is ~2^128 by the birthday bound.
-  // Fraction covered = tries / 2^128 — so tiny we describe it in words and
-  // leading zeros rather than a plottable bar (which would round to 0 width).
-  const SPACE_LOG10 = 128 * Math.log10(2); // ≈ 38.53 → search space ~10^38.5
-  const triesLog10 = Math.log10(tries);
-  const leadingZeros = Math.max(0, Math.floor(SPACE_LOG10 - triesLog10) - 1);
-  const zeros = '0'.repeat(Math.min(leadingZeros, 34));
-  // Time to exhaust the space at 1e9 hashes/sec, in years.
-  const secondsToFinish = Math.pow(2, 128) / 1e9;
-  const yearsToFinish = secondsToFinish / (60 * 60 * 24 * 365);
-  const yearsExp = Math.floor(Math.log10(yearsToFinish));
   return `
-    <div class="binding-meter" role="group" aria-label="Binding search progress against a 2 to the 128 search space">
-      <div class="meter-head">
-        <span>Attempts relative to the ~2¹²⁸ generic collision-work benchmark</span>
-        <span class="mono meter-frac">0.${zeros}…%</span>
-      </div>
-      <div class="meter-track" aria-hidden="true">
-        <span class="meter-fill" style="width:0.5%"></span>
-      </div>
-      <p class="meter-note">
-        You have tried <strong class="mono">${tries.toLocaleString()}</strong> of roughly
-        <strong class="mono">2¹²⁸ ≈ 3.4 × 10³⁸</strong> needed for a generic birthday collision. Even at a
-        billion hashes per second, exhausting that space takes about
-        <strong class="mono">10${toSup(yearsExp)}</strong> years — far longer than the age of the
-        universe. That gap illustrates the collision-resistance assumption; your batch of tries does not prove it.
-      </p>
+    <div class="binding-tally" role="group" aria-label="Fixed-commitment trial tally">
+      <p>You have tested <strong class="mono">${tries.toLocaleString()}</strong> candidate openings across all batches.</p>
     </div>`;
 };
-
-const SUP: Record<string, string> = {
-  '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
-  '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻'
-};
-const toSup = (n: number): string =>
-  String(n).split('').map((c) => SUP[c] ?? c).join('');
 
 const renderHidingContrast = (mode: 'normal' | 'infinite' | null): string => {
   if (mode === null) {
@@ -373,19 +342,17 @@ const render = (announceText?: string): void => {
       <section class="exhibit" aria-labelledby="exhibit-2-heading">
         <h2 id="exhibit-2-heading">Exhibit 2 — Binding, Quantified</h2>
         <p>
-          To break binding you would need <em>any two</em> distinct openings — <code>(m, r)</code> and <code>(m′, r′)</code> —
-          that produce the <em>same</em> commitment. Both are yours to choose, so this is a <strong>collision</strong> search, not a
-          hunt for a second preimage of one fixed commitment, and the birthday bound puts it at ≈ 2¹²⁸ hashes for a 256-bit hash.
-          Go ahead and <strong>try</strong>: each click hashes a fresh batch of alternatives against one sealed commitment — the
-          naive way in, and a strictly harder one. You should expect it to fail — but the point is <em>how little of
-          the search space you have covered</em>. The meter below is anchored to that ≈ 2¹²⁸ collision bound, so a few thousand
-          tries is not evidence of binding; security depends on the collision-resistance assumption for SHA-256.
+          If both openings can be chosen freely, finding any two that share a SHA-256 digest is a
+          generic collision search with a birthday benchmark of about <strong>2¹²⁸ hashes</strong>.
+          This exercise fixes one commitment and its blinder for each batch, then tests alternative
+          messages against that commitment. A new batch starts with a new commitment.
+          The tally counts trials across batches. A batch with no matching opening does not prove binding.
         </p>
         <p class="equation">find (m, r) ≠ (m′, r′) such that SHA-256(r ‖ m) = SHA-256(r′ ‖ m′)</p>
         <div class="button-row">
-          <button id="e2-binding" type="button">Try to find a colliding opening (batch of 3,000)</button>
+          <button id="e2-binding" type="button">Test alternative openings (batch of 3,000)</button>
         </div>
-        ${renderBindingMeter(state.e2Tries)}
+        ${renderBindingTally(state.e2Tries)}
         ${renderVerdict(state.e2Verdict)}
       </section>
 
@@ -645,7 +612,7 @@ const bindEvents = (): void => {
 
   /* --- Exhibit 2: binding --- */
   document.querySelector<HTMLButtonElement>('#e2-binding')?.addEventListener('click', async () => {
-    state.e2Verdict = { kind: 'pending', headline: 'Searching for a collision…' };
+    state.e2Verdict = { kind: 'pending', headline: 'Testing alternatives against this batch’s commitment…' };
     render(state.e2Verdict.headline);
     const run = await runBindingAttempt('commit-me', 3000);
     state.e2Tries += run.tries;
@@ -656,9 +623,9 @@ const bindEvents = (): void => {
         : `Still no colliding opening (${state.e2Tries.toLocaleString()} tried so far).`,
       detail: run.foundCollision
         ? 'A second opening produced the same commitment.'
-        : 'This failure is NOT the proof — you have barely dented the search space (see the meter above). Under the SHA-256 collision-resistance assumption, the generic search for any two colliding openings takes ≈ 2¹²⁸ hashes. This particular fixed-commitment search is harder. Click again to watch the fraction covered stay effectively zero.',
+        : 'No candidate in this batch matched its fixed commitment. Another batch uses a fresh commitment. This result illustrates verification under the SHA-256 collision-resistance assumption.',
       rows: [
-        ['Fixed commitment', truncate(run.originalCommitmentHex, 40)],
+        ['This batch’s commitment', truncate(run.originalCommitmentHex, 40)],
         ['Total messages tried', state.e2Tries.toLocaleString()],
         ['Collisions found', String(run.foundCollision ? 1 : 0)]
       ]

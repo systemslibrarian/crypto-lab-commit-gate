@@ -157,15 +157,19 @@ test('Exhibit 1 rejects an opening to a different message, and says why', async 
 
 /* -------------------------------------------- Exhibit 2: binding, counted */
 
-const SPACE_LOG10 = 128 * Math.log10(2); // ≈ 2^128 birthday bound, in decades
+test('Exhibit 2 distinguishes the birthday benchmark from fixed-commitment trials', async ({
+  page
+}) => {
+  await page.goto('.');
+  const e2 = exhibit(page, 2);
+  await expect(e2).toContainText('both openings can be chosen freely');
+  await expect(e2).toContainText('birthday benchmark of about 2¹²⁸ hashes');
+  await expect(e2).toContainText('A new batch starts with a new commitment.');
+  await expect(e2).toContainText('A batch with no matching opening does not prove binding.');
+  await expect(e2.locator('.binding-tally')).toHaveCount(0);
+});
 
-/** The meter's own formula: how many leading zeros tries/2^128 renders with. */
-const expectedFraction = (tries: number): string => {
-  const zeros = Math.min(Math.max(0, Math.floor(SPACE_LOG10 - Math.log10(tries)) - 1), 34);
-  return `0.${'0'.repeat(zeros)}…%`;
-};
-
-test('Exhibit 2 tallies every batch consistently across headline, row and meter', async ({
+test('Exhibit 2 tallies every batch consistently across headline, row and tally', async ({
   page
 }) => {
   test.setTimeout(120_000);
@@ -177,7 +181,7 @@ test('Exhibit 2 tallies every batch consistently across headline, row and meter'
   const batch = int(((await button.textContent()) ?? '').match(/batch of ([\d,]+)/)?.[1] ?? '0');
   expect(batch).toBeGreaterThan(0);
 
-  await expect(e2.locator('.binding-meter')).toHaveCount(0);
+  await expect(e2.locator('.binding-tally')).toHaveCount(0);
 
   await button.click();
   await expect(verdictOf(page, 2)).toContainText('tried so far', { timeout: 90_000 });
@@ -186,9 +190,9 @@ test('Exhibit 2 tallies every batch consistently across headline, row and meter'
     const verdict = verdictOf(page, 2);
     const headline = int((await headlineOf(verdict)).match(/\(([\d,]+) tried so far\)/)?.[1] ?? '');
     const row = int((await rowsOf(verdict))['Total messages tried']);
-    const note = ((await e2.locator('.meter-note').textContent()) ?? '').replace(/\s+/g, ' ');
+    const note = ((await e2.locator('.binding-tally').textContent()) ?? '').replace(/\s+/g, ' ');
     // Anchor to the phrase — the note carries several other numbers.
-    const meter = int(note.match(/You have tried ([\d,]+) of roughly/)?.[1] ?? '');
+    const meter = int(note.match(/You have tested ([\d,]+) candidate openings/)?.[1] ?? '');
     return { headline, row, meter };
   };
 
@@ -198,10 +202,6 @@ test('Exhibit 2 tallies every batch consistently across headline, row and meter'
   expect(first.meter).toBe(first.row);
   expect((await rowsOf(verdictOf(page, 2)))['Collisions found']).toBe('0');
   await expect(verdictOf(page, 2)).toHaveAttribute('data-kind', 'info');
-
-  // The rendered fraction is the tally divided by the 2^128 bound it claims.
-  const firstFraction = ((await e2.locator('.meter-frac').textContent()) ?? '').trim();
-  expect(firstFraction).toBe(expectedFraction(first.row));
 
   await button.click();
   await expect(verdictOf(page, 2)).toContainText(`${(batch * 2).toLocaleString()} tried so far`, {
@@ -214,26 +214,7 @@ test('Exhibit 2 tallies every batch consistently across headline, row and meter'
   expect(second.meter).toBe(second.row);
   expect((await rowsOf(verdictOf(page, 2)))['Collisions found']).toBe('0');
 
-  const secondFraction = ((await e2.locator('.meter-frac').textContent()) ?? '').trim();
-  expect(secondFraction).toBe(expectedFraction(second.row));
-  // More work done can never mean a smaller fraction covered.
-  const zeros = (s: string): number => (s.match(/0/g) ?? []).length;
-  expect(zeros(secondFraction)).toBeLessThanOrEqual(zeros(firstFraction));
-  // ...and the fraction really is vanishing, which is the exhibit's point.
-  expect(zeros(firstFraction)).toBeGreaterThanOrEqual(30);
-
-  // The meter is anchored to the birthday bound and to a time cost, not to the
-  // user's batch.
-  const note = ((await e2.locator('.meter-note').textContent()) ?? '').replace(/\s+/g, ' ');
-  expect(note).toContain('2¹²⁸ ≈ 3.4 × 10³⁸');
-  const years = Math.pow(2, 128) / 1e9 / (60 * 60 * 24 * 365);
-  const superscript = '⁰¹²³⁴⁵⁶⁷⁸⁹';
-  const exponent = String(Math.floor(Math.log10(years)))
-    .split('')
-    .map((d) => superscript[Number(d)])
-    .join('');
-  expect(note).toContain(`10${exponent}`);
-  expect(note).toContain('far longer than the age of the universe');
+  await expect(e2.locator('.binding-tally')).not.toContainText('%');
 });
 
 /* ------------------------------------------------------ Exhibit 3: hiding */

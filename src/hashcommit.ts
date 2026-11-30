@@ -74,6 +74,7 @@ export const runBindingAttempt = async (
 	const r = randomBlindingFactor();
 	const originalCommitment = await commitHash(originalMessage, r);
 
+	let tested = 0;
 	let foundCollision = false;
 	for (let i = 0; i < tries; i += 1) {
 		const candidate = `alt-${i}-${crypto.randomUUID()}`;
@@ -81,6 +82,7 @@ export const runBindingAttempt = async (
 			continue;
 		}
 		const c = await commitHash(candidate, r);
+		tested += 1;
 		if (bytesEqual(c, originalCommitment)) {
 			foundCollision = true;
 			break;
@@ -91,7 +93,7 @@ export const runBindingAttempt = async (
 		originalMessage,
 		originalCommitmentHex: bytesToHex(originalCommitment),
 		fixedBlindingHex: bytesToHex(r),
-		tries,
+		tries: tested,
 		foundCollision
 	};
 };

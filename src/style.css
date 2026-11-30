@@ -629,8 +629,8 @@ th {
   margin-top: 0;
 }
 
-/* --- Binding "work remaining" meter (Exhibit 2) --- */
-.binding-meter {
+/* --- Binding trial tally (Exhibit 2) --- */
+.binding-tally {
   margin: 0.9rem 0 0.2rem;
   padding: 0.85rem 1rem;
   border: 1px solid var(--line);
@@ -638,41 +638,8 @@ th {
   background-color: var(--surface-1);
 }
 
-.meter-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  font-size: 0.85rem;
-  color: var(--ink);
-}
-
-.meter-frac {
-  color: var(--brand-soft);
-  font-size: 0.82rem;
-}
-
-.meter-track {
-  height: 0.7rem;
-  margin: 0.5rem 0;
-  background-color: var(--surface-2);
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.meter-fill {
-  display: block;
-  height: 100%;
-  min-width: 3px;
-  background-color: var(--danger);
-  border-radius: 999px;
-}
-
-.meter-note {
-  margin: 0.4rem 0 0;
-  font-size: 0.88rem;
-  color: var(--ink);
+.binding-tally p {
+  margin: 0;
 }
 
 /* --- Hiding contrast panel (Exhibit 3) --- */
