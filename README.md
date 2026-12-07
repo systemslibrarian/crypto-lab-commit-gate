@@ -27,6 +27,22 @@ The demo walks through six exhibits. The commit/open exhibit lets you **reveal a
 - This implementation's try-and-increment generator derivation is for teaching; [RFC 9380](https://www.rfc-editor.org/rfc/rfc9380.html) does not recommend that mapping for production because of side-channel concerns. Use reviewed suites and protocols instead.
 - Invalid or inconsistent curve arithmetic in Pedersen implementations can produce incorrect verification outcomes, because commitment equations rely on exact group operations.
 
+
+## Attack Challenge
+
+Students write their own attack on hiding in JavaScript, in the shared Crypto
+Lab student runner (`crypto-lab-hidden-bit`, pinned at a reviewed commit). The
+program names two messages, sees the commitment to one of them, and guesses
+which.
+
+- **No blinder, SHA-256(m):** recomputing the hash wins every game.
+- **One-byte blinder:** searching all 256 blinders wins every game.
+- **32-byte blinder:** the same search scores exactly 1/2 (computational hiding).
+- **Pedersen control:** every program scores exactly 1/2 (perfect hiding).
+
+The game, the predictions and the checker's 15 tested mutations are in
+[docs/attack-challenge.md](docs/attack-challenge.md).
+
 ## Sources
 
 - Dan Boneh and Victor Shoup, [*A Graduate Course in Applied Cryptography*, version 0.6 (2023), §3.12](https://crypto.stanford.edu/~dabo/cryptobook/) — commitment-based coin flipping and aborts.

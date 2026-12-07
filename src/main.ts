@@ -17,6 +17,7 @@ import {
 } from './pedersen';
 import { renderHomomorphismSvg } from './homomorphism-viz';
 import { coinOutcome, selectiveAbortCases } from './coinflip';
+import { mountHidingChallenge } from './student-challenge';
 
 const app = document.querySelector<HTMLDivElement>('#app');
 if (!app) {
@@ -901,3 +902,4 @@ const bindEvents = (): void => {
 };
 
 render();
+mountHidingChallenge(app);

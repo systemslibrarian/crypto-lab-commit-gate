@@ -887,3 +887,44 @@ html[data-theme='dark'] .hv-key-c2 {
     padding: 0.8rem;
   }
 }
+
+/* Student Attack Challenge: the runner reads --student-* tokens; map them onto this lab's palette.
+   It sits beside #app, outside the shell, so it takes the shell's width here. */
+#attack-challenge.student-workspace {
+  --student-bg: var(--paper);
+  --student-bg-raised: var(--card);
+  --student-surface: var(--card);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: var(--surface-1);
+  --student-border: var(--line);
+  --student-border-strong: var(--line-strong);
+  --student-text: var(--ink);
+  --student-text-dim: var(--muted);
+  --student-text-muted: var(--muted);
+  --student-accent: var(--brand);
+  --student-accent-hover: var(--brand-soft);
+  --student-accent-ink: var(--paper);
+  --student-neutral: var(--muted);
+  --student-neutral-bg: var(--surface-2);
+  --student-warning: var(--brand-soft);
+  --student-warning-bg: var(--paper);
+  --student-alarm: var(--danger);
+  --student-alarm-bg: var(--paper);
+  --student-alarm-ink: var(--danger);
+  --student-ok: var(--ok);
+  --student-ok-bg: var(--paper);
+  --student-ok-ink: var(--ok);
+  --student-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --student-display: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  width: min(980px, 92vw);
+  margin: 0 auto 2rem;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background-color: var(--card);
+  min-width: 0;
+}
+:where(#attack-challenge.student-workspace) button { min-width: 0; }
+/* This lab's gate fails on contrast axe cannot decide, and axe cannot decide text over the
+   runner's gradient arrow. Use the native select arrow instead, over a solid background. */
+#attack-challenge.student-workspace select { appearance: auto; background-image: none; }

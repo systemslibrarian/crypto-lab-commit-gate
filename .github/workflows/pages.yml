@@ -45,9 +45,24 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: npm install
+      # npm ci, not npm install: install rewrites the lock entry of the pinned
+      # shared student runner, and the pin check below must read the lock as committed.
+      - run: npm ci
+      - name: Reviewed shared runner pin policy
+        run: |
+          node --test tests/runner-pin.node.mjs
+          node scripts/check-runner-pin.mjs
       - run: npx tsc --noEmit
       - run: npm test --if-present
+      - name: Student challenge scorer and game mutations
+        run: npm run test:student-mutations
+      - name: Upload student challenge mutation evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: student-challenge-mutations
+          path: test-results/student-challenge-mutations.json
+          if-no-files-found: ignore
       - run: npm run build
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
