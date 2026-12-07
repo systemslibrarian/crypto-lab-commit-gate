@@ -146,6 +146,11 @@ async function revealAll(page: Page): Promise<void> {
 
 async function scan(page: Page, label: string): Promise<void> {
   await revealAll(page);
+  // Driving an exhibit scrolls the page, and the sticky top bar then covers whatever sits
+  // under it. axe 4.14 leaves text behind it undecided (bgOverlap) instead of measuring it.
+  // That is the scroll position, not the colours: scan from the top, where nothing is under the bar.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await settle(page);
 
   const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
 
