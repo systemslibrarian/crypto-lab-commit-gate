@@ -1,0 +1,18 @@
+[
+  {
+    "doi": "10.1007/3-540-46766-1_9",
+    "citation": "Torben Pryds Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology — CRYPTO ’91, 1992, pp. 129-140.",
+    "catalogId": "CL10115",
+    "checkedUtc": "2026-12-21",
+    "label": "Pedersen construction lineage",
+    "note": "The original verifiable-sharing paper that introduces the commitment construction."
+  },
+  {
+    "label": "SHA-256 commitment component",
+    "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+    "doi": "10.6028/NIST.FIPS.180-4",
+    "catalogId": "CL18621",
+    "checkedUtc": "2026-12-21",
+    "note": "The hash-function standard for the hash-commitment comparison."
+  }
+]

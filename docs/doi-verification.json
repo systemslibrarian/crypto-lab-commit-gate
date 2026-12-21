@@ -1,0 +1,48 @@
+{
+  "checkedUtc": "2026-12-21T13:59:48.665660+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.1007/3-540-46766-1_9",
+      "crossrefDoi": "10.1007/3-540-46766-1_9",
+      "title": "Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing",
+      "authors": [
+        "Torben Pryds Pedersen"
+      ],
+      "year": 1992,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            null
+          ]
+        ]
+      },
+      "venue": "Advances in Cryptology — CRYPTO ’91",
+      "publisher": "Springer Berlin Heidelberg",
+      "crossrefPages": "129-140",
+      "officialSource": "https://doi.org/10.1007/3-540-46766-1_9",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-46766-1_9",
+      "catalogId": "CL10115",
+      "catalogRowAtCheck": 10380,
+      "officialMetadataSource": "https://link.springer.com/chapter/10.1007/3-540-46766-1_9",
+      "editionNote": "CRYPTO ’91 conference proceedings published in 1992, as the publisher’s recommended citation and copyright state. Crossref has a null issued year; the later online archive date is not the cited proceedings year.",
+      "citation": "Torben Pryds Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology — CRYPTO ’91, 1992, pp. 129-140."
+    },
+    {
+      "catalogId": "CL18621",
+      "catalogRowAtCheck": 43654,
+      "doi": "10.6028/NIST.FIPS.180-4",
+      "crossrefDoi": "10.6028/nist.fips.180-4",
+      "title": "Secure hash standard",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": "2015",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
+      "note": null
+    }
+  ]
+}

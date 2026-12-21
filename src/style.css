@@ -928,3 +928,20 @@ html[data-theme='dark'] .hv-key-c2 {
 /* This lab's gate fails on contrast axe cannot decide, and axe cannot decide text over the
    runner's gradient arrow. Use the native select arrow instead, over a solid background. */
 #attack-challenge.student-workspace select { appearance: auto; background-image: none; }
+
+#further-reading, #further-reading * { box-sizing: border-box; }
+#further-reading {
+  width: calc(100% - 2rem);
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+#further-reading h2 { margin-top: 0; }
+#further-reading ul { padding-left: 1.25rem; list-style: disc; }
+#further-reading li + li { margin-top: 0.9rem; }
+#further-reading a { color: var(--ink); text-decoration: underline; text-underline-offset: 0.12em; }
