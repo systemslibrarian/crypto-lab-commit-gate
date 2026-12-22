@@ -86,6 +86,8 @@ npm run dev
 
 - **Pedersen construction lineage.** Torben Pryds Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology — CRYPTO ’91, 1992, pp. 129-140. [doi:10.1007/3-540-46766-1_9](https://doi.org/10.1007/3-540-46766-1_9). The original verifiable-sharing paper that introduces the commitment construction.
 - **SHA-256 commitment component.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The hash-function standard for the hash-commitment comparison.
+- **P-256 domain parameters.** Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. [doi:10.6028/NIST.SP.800-186](https://doi.org/10.6028/NIST.SP.800-186). Defines the P-256 curve domain parameters used by the Pedersen commitment implementation. Pedersen’s construction and assumptions remain the separate commitment reference.
+- **Hashing identities to curve points.** A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, IRTF, 2023. [doi:10.17487/RFC9380](https://doi.org/10.17487/RFC9380). Normative hash-to-curve reading for selecting production mappings when deriving independent commitment generators. The lab deliberately uses a teaching try-and-increment mapping and does not implement an RFC 9380 suite.
 
 <!-- END GENERATED FURTHER READING -->
 
