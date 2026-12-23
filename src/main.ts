@@ -258,25 +258,58 @@ const renderHidingContrast = (mode: 'normal' | 'infinite' | null): string => {
     </div>`;
 };
 
+/** One jump link per exhibit, numbered in page order, Challenge last. */
+const EXHIBIT_STRIP = `
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Commit, Open, and Try to Cheat</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Binding, Quantified</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Hiding (and How It Breaks)</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Pedersen &amp; the Homomorphic Superpower</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Sealed-Bid Auction</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> Where Commitments Appear</a></li>
+          <li><a class="exhibit-strip-item" href="#attack-challenge"><span class="exhibit-strip-num" aria-hidden="true">07</span> Challenge</a></li>
+        </ol>
+      </nav>`;
+
+/** The strip underlines the exhibit being read: the last one whose top has passed
+ * just under the sticky top bar (each target's scroll-margin-top is 5rem). The
+ * strip is re-rendered with #app, so this runs after every render and on scroll. */
+const markCurrentExhibit = (): void => {
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item'));
+  let current = -1;
+  links.forEach((link, index) => {
+    const target = document.getElementById(link.hash.slice(1));
+    if (target && target.getBoundingClientRect().top <= 96) current = index;
+  });
+  links.forEach((link, index) => {
+    if (index === current) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+};
+
 const render = (announceText?: string): void => {
   // Preserve keyboard focus across the full innerHTML replacement: capture the
   // focused control's id beforehand and restore it afterward.
   const activeId = document.activeElement instanceof HTMLElement ? document.activeElement.id : '';
   app.innerHTML = `
     <main class="shell" id="main-content">
-      <header class="hero">
-        <div class="cl-hero">
-          <div class="cl-hero-main">
-            <h1 class="cl-hero-title">Commitment Schemes</h1>
-            <p class="cl-hero-sub">Commit · Open · Verify — hiding + binding</p>
-            <p class="cl-hero-desc">Build live SHA-256 hash and Pedersen commitments, publish them, then try to cheat the open to feel where binding and hiding hold or break.</p>
-          </div>
-          <aside class="cl-hero-why" aria-label="Why it matters">
-            <span class="cl-hero-why-label">WHY IT MATTERS</span>
-            <p class="cl-hero-why-text">Commitments underpin sealed-bid auctions, coin flips, and zero-knowledge proofs — anywhere you must lock in a value before revealing it. A broken scheme lets a cheater change their answer after seeing yours, or leak the secret early.</p>
-          </aside>
+      <header class="cl-hero">
+        <div class="cl-hero-main">
+          <h1 class="cl-hero-title">Commitment Schemes</h1>
+          <p class="cl-hero-sub">Commit · Open · Verify — hiding + binding</p>
+          <p class="cl-hero-desc">Build live SHA-256 hash and Pedersen commitments, publish them, then try to cheat the open to feel where binding and hiding hold or break.</p>
         </div>
+        <aside class="cl-hero-why" aria-label="Why it matters">
+          <span class="cl-hero-why-label">WHY IT MATTERS</span>
+          <p class="cl-hero-why-text">Commitments underpin sealed-bid auctions, coin flips, and zero-knowledge proofs — anywhere you must lock in a value before revealing it. A broken scheme lets a cheater change their answer after seeing yours, or leak the secret early.</p>
+        </aside>
+      </header>
 
+      <p class="challenge-callout"><a href="#attack-challenge">🎯 Challenge — write your own attack in JavaScript and measure it →</a></p>
+${EXHIBIT_STRIP}
+
+      <div class="primer-card">
         <div class="primer">
           <!-- Same reason as .hiding-contrast: aria-label on a role-less div is
                prohibited and silently discarded. role="group" makes the name real. -->
@@ -300,9 +333,9 @@ const render = (announceText?: string): void => {
             <div><dt class="mono">G, H</dt><dd>curve points with no known discrete-log relation (Pedersen)</dd></div>
           </dl>
         </div>
-      </header>
+      </div>
 
-      <section class="exhibit" aria-labelledby="exhibit-1-heading">
+      <section class="exhibit" id="exhibit-1" aria-labelledby="exhibit-1-heading">
         <h2 id="exhibit-1-heading">Exhibit 1 — Commit, Open, and Try to Cheat</h2>
         <p>
           Alice seals a value for Bob with <code>C = SHA-256(r ‖ m)</code>, publishes <code>C</code>, then later
@@ -340,7 +373,7 @@ const render = (announceText?: string): void => {
         ${renderVerdict(state.e1Verdict)}
       </section>
 
-      <section class="exhibit" aria-labelledby="exhibit-2-heading">
+      <section class="exhibit" id="exhibit-2" aria-labelledby="exhibit-2-heading">
         <h2 id="exhibit-2-heading">Exhibit 2 — Binding, Quantified</h2>
         <p>
           If both openings can be chosen freely, finding any two that share a SHA-256 digest is a
@@ -357,7 +390,7 @@ const render = (announceText?: string): void => {
         ${renderVerdict(state.e2Verdict)}
       </section>
 
-      <section class="exhibit" aria-labelledby="exhibit-3-heading">
+      <section class="exhibit" id="exhibit-3" aria-labelledby="exhibit-3-heading">
         <h2 id="exhibit-3-heading">Exhibit 3 — Hiding (and How It Breaks)</h2>
         <p>
           A commitment should keep its value hidden before opening under its stated assumptions. Below:
@@ -392,7 +425,7 @@ const render = (announceText?: string): void => {
         ${renderVerdict(state.e3Broken)}
       </section>
 
-      <section class="exhibit" aria-labelledby="exhibit-4-heading">
+      <section class="exhibit" id="exhibit-4" aria-labelledby="exhibit-4-heading">
         <h2 id="exhibit-4-heading">Exhibit 4 — Pedersen &amp; the Homomorphic Superpower</h2>
         <p>
           Pedersen commitments live on the P-256 curve: <code>C = r·G + m·H</code> (finite-field point arithmetic, computed
@@ -430,7 +463,7 @@ const render = (announceText?: string): void => {
         ${state.e4Viz ? renderHomomorphismSvg({ m: state.e4Viz.m1, r: 1 }, { m: state.e4Viz.m2, r: 2 }) : ''}
       </section>
 
-      <section class="exhibit" aria-labelledby="exhibit-5-heading">
+      <section class="exhibit" id="exhibit-5" aria-labelledby="exhibit-5-heading">
         <h2 id="exhibit-5-heading">Exhibit 5 — Sealed-Bid Auction</h2>
         <p>
           Commitments make fair auctions possible. Every bidder publishes a commitment <em>first</em>; only then does
@@ -513,7 +546,7 @@ const render = (announceText?: string): void => {
           abort means; simply rerunning until Bob likes the result biases accepted outcomes.</p>
       </section>
 
-      <section class="exhibit" aria-labelledby="exhibit-6-heading">
+      <section class="exhibit" id="exhibit-6" aria-labelledby="exhibit-6-heading">
         <h2 id="exhibit-6-heading">Exhibit 6 — Where Commitments Appear</h2>
         <p>The same two primitives you just used show up across the crypto-lab portfolio.</p>
         <nav class="map-grid" aria-label="Related crypto labs">
@@ -543,6 +576,7 @@ const render = (announceText?: string): void => {
   `;
 
   bindEvents();
+  markCurrentExhibit();
 
   if (activeId) {
     document.getElementById(activeId)?.focus();
@@ -903,3 +937,17 @@ const bindEvents = (): void => {
 
 render();
 mountHidingChallenge(app);
+
+let stripFrame = 0;
+window.addEventListener(
+  'scroll',
+  () => {
+    if (stripFrame) return;
+    stripFrame = requestAnimationFrame(() => {
+      stripFrame = 0;
+      markCurrentExhibit();
+    });
+  },
+  { passive: true }
+);
+markCurrentExhibit();
