@@ -1,15 +1,15 @@
 {
-  "recordedAt": "2026-12-07T19:24:24.423Z",
-  "baselinePassed": 12,
+  "recordedAt": "2026-12-23T03:07:25.100Z",
+  "baselinePassed": 14,
   "baselineBuildPassed": true,
   "validationCommand": "npm run build",
   "sources": {
-    "src/hiding-challenge.ts": "2e02647c0f9fd77bdfe1a02f60b3f026435e807890dc31d8a297969fd641ee1b"
+    "src/hiding-challenge.ts": "421daa275915a33a086493d8d521862f63583bfc276e38c14c44bac54bf4e636"
   },
   "testsSha256": {
-    "src/hiding-challenge.test.ts": "0432879c1d6155e7799b137e0d5844d94142743cbe0651d3022f25d337f64d68"
+    "src/hiding-challenge.test.ts": "14adaa0b3c8aa40cdfca0fcd41e47b82e2eea5661923bf0ee543b3c23717f124"
   },
-  "runnerSha256": "fe33211ed5d8639f1f89ffef880549420c3e2ce705aaaf54943488e9164f9d80",
+  "runnerSha256": "edbdc6777da4e3602a40d40947df641825798cd4780b5cba5f02ddbe05ab8783",
   "sharedRunner": {
     "resolved": "git+https://github.com/systemslibrarian/crypto-lab-hidden-bit.git#3e8d83cefb86f63d8526b5fd3c25f6b37a2acde6",
     "integrity": "sha512-w1iHeoynHD4Bjuyv01Vcgbtt3vgHykq8zE3jpe9Nfpyo1TNEHzctvEN3wl8muwrKHmoIIAz7GwNfJJpsvMW9gA=="
@@ -19,7 +19,7 @@
       "name": "inverted scorer",
       "owner": "hiding challenger commits to m_b with the exhibit’s own constructions, for the bit drawn from one random byte",
       "failureMessages": [
-        "AssertionError: expected false to be true // Object.is equality\n    at /tmp/commit-gate-challenge-mutations-iTG20r/src/hiding-challenge.test.ts:55:57\n    at async file:///home/claude/src/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+        "AssertionError: expected false to be true // Object.is equality\n    at /tmp/commit-gate-challenge-mutations-PpPknO/src/hiding-challenge.test.ts:55:57\n    at async file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "worked programs recompute wins every game against an unsalted commitment",
@@ -28,7 +28,7 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/hiding-challenge.ts": "e486ec6fdf10fe07acaeaafe8835632c9b0fc5f24c8fee9e27d43a6070d516cd"
+        "src/hiding-challenge.ts": "e722aab6a5c16a3c7f2c48124190f534c890eaac4cf266027240a98ac9d17c91"
       },
       "killed": true
     },
@@ -36,7 +36,7 @@
       "name": "reversed worlds",
       "owner": "hiding challenger commits to m_b with the exhibit’s own constructions, for the bit drawn from one random byte",
       "failureMessages": [
-        "AssertionError: expected '9390298f3fb0c5b160498935d79cb139aef28…' to be '8a798890fe93817163b10b5f7bd2ca4d25d84…' // Object.is equality\n    at /tmp/commit-gate-challenge-mutations-iTG20r/src/hiding-challenge.test.ts:44:28\n    at async file:///home/claude/src/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+        "AssertionError: expected '9390298f3fb0c5b160498935d79cb139aef28…' to be '8a798890fe93817163b10b5f7bd2ca4d25d84…' // Object.is equality\n    at /tmp/commit-gate-challenge-mutations-PpPknO/src/hiding-challenge.test.ts:44:28\n    at async file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "worked programs recompute wins every game against an unsalted commitment",
@@ -45,7 +45,7 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/hiding-challenge.ts": "f7e2a1dc0afcd0876c001b2167ac11627b08b111a55d474e1a6751db4a15169c"
+        "src/hiding-challenge.ts": "d6c14cab1878db1f00640ffba9f2e9ecd6c651faede56c0a829d1d7f69889499"
       },
       "killed": true
     },
@@ -53,9 +53,10 @@
       "name": "fixed challenge bit",
       "owner": "hiding challenger commits to m_b with the exhibit’s own constructions, for the bit drawn from one random byte",
       "failureMessages": [
-        "AssertionError: expected '9390298f3fb0c5b160498935d79cb139aef28…' to be '8a798890fe93817163b10b5f7bd2ca4d25d84…' // Object.is equality\n    at /tmp/commit-gate-challenge-mutations-iTG20r/src/hiding-challenge.test.ts:44:28\n    at async file:///home/claude/src/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+        "AssertionError: expected '9390298f3fb0c5b160498935d79cb139aef28…' to be '8a798890fe93817163b10b5f7bd2ca4d25d84…' // Object.is equality\n    at /tmp/commit-gate-challenge-mutations-PpPknO/src/hiding-challenge.test.ts:44:28\n    at async file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
+        "hiding challenger draws every game from crypto randomness when no platform is injected",
         "worked programs recompute falls to 1/2 against a one-byte blinder",
         "worked programs salt search falls to 1/2 against a 32-byte blinder",
         "worked programs recompute falls to 1/2 against Pedersen"
@@ -63,7 +64,7 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/hiding-challenge.ts": "dab815c2e54b348f3a273165c730f703fea0f76e492f1d83bb57575a105d77b1"
+        "src/hiding-challenge.ts": "475462e2bc81419e78b2eda1cbe2f1044f03eaf8cbc33f73c3e2df7a614de6d5"
       },
       "killed": true
     },
@@ -71,13 +72,13 @@
       "name": "both worlds share one blinder",
       "owner": "hiding challenger commits to m_b with the exhibit’s own constructions, for the bit drawn from one random byte",
       "failureMessages": [
-        "AssertionError: expected '44a945ee83fefa37ba18a0544a1eec1f0ce8d…' to be 'c70660b705fe5e70f6d4a7b060030cd2f741e…' // Object.is equality\n    at /tmp/commit-gate-challenge-mutations-iTG20r/src/hiding-challenge.test.ts:47:28\n    at async file:///home/claude/src/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+        "AssertionError: expected '44a945ee83fefa37ba18a0544a1eec1f0ce8d…' to be 'c70660b705fe5e70f6d4a7b060030cd2f741e…' // Object.is equality\n    at /tmp/commit-gate-challenge-mutations-PpPknO/src/hiding-challenge.test.ts:47:28\n    at async file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/hiding-challenge.ts": "d1ea3c366841d1abacd4849cdb17c67f02313a9c339c204eac70a67625c5cc68"
+        "src/hiding-challenge.ts": "1a76c5a9af26b87246690f939a77cce4086163e95764845fe04a16fe45a4d718"
       },
       "killed": true
     },
@@ -85,15 +86,17 @@
       "name": "unsalted exercise is salted",
       "owner": "hiding challenger commits to m_b with the exhibit’s own constructions, for the bit drawn from one random byte",
       "failureMessages": [
-        "AssertionError: expected 'd2841d49e36bdbee3c5ea27478eb9ef8c73c4…' to be '8a798890fe93817163b10b5f7bd2ca4d25d84…' // Object.is equality\n    at /tmp/commit-gate-challenge-mutations-iTG20r/src/hiding-challenge.test.ts:44:28\n    at async file:///home/claude/src/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+        "AssertionError: expected 'd2841d49e36bdbee3c5ea27478eb9ef8c73c4…' to be '8a798890fe93817163b10b5f7bd2ca4d25d84…' // Object.is equality\n    at /tmp/commit-gate-challenge-mutations-PpPknO/src/hiding-challenge.test.ts:44:28\n    at async file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
-        "worked programs recompute wins every game against an unsalted commitment"
+        "hiding challenger draws every game from crypto randomness when no platform is injected",
+        "worked programs recompute wins every game against an unsalted commitment",
+        "worked programs salt search falls to 1/2 against a 32-byte blinder"
       ],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/hiding-challenge.ts": "e821c206b6409526b2cc60fa31534cca9d999e9c4bcf23d76ba174d7972430cc"
+        "src/hiding-challenge.ts": "7685c51511663304e98ab267f10b59dff29c6f190230ec754ff3d07a4e741b07"
       },
       "killed": true
     },
@@ -101,13 +104,16 @@
       "name": "Pedersen encoding drops its prefix",
       "owner": "hiding challenger encodes Pedersen messages injectively, even with a leading NUL",
       "failureMessages": [
-        "AssertionError: expected 97n not to be 97n // Object.is equality\n    at /tmp/commit-gate-challenge-mutations-iTG20r/src/hiding-challenge.test.ts:60:41\n    at file:///home/claude/src/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:1632:35\n    at file:///home/claude/src/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:26\n    at file:///home/claude/src/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:3338:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/src/crypto-lab-commit-gate/node_modules/vite"
+        "AssertionError: expected 97n not to be 97n // Object.is equality\n    at /tmp/commit-gate-challenge-mutations-PpPknO/src/hiding-challenge.test.ts:60:41\n    at file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/run.zBhXl"
       ],
-      "otherFailures": [],
+      "otherFailures": [
+        "worked programs salt search falls to 1/2 against a 32-byte blinder",
+        "worked programs recompute falls to 1/2 against Pedersen"
+      ],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/hiding-challenge.ts": "816302336c457935e7909a68dba3b717c5dcf295f9ef7de92757b61f45ab21a2"
+        "src/hiding-challenge.ts": "15cd35a832717746c3ff395cd86405854e1915fa77d43fdec38352ebcfbeaa79"
       },
       "killed": true
     },
@@ -115,13 +121,16 @@
       "name": "second commitment permitted",
       "owner": "hiding challenger commits once, and the failure is fatal",
       "failureMessages": [
-        "Error: promise resolved \"{ commitment: 'd3986cbb9f559ccbfc6b1…' }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/src/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.CZzC1gGg.js:2178:33)\n    at _Assertion.propertyGetter (file:///home/claude/src/crypto-lab-commit-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/src/crypto-lab-commit-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/commit-gate-challenge-mutations-iTG20r/src/hiding-challenge.test.ts:67:63\n    at async "
+        "Error: promise resolved \"{ commitment: 'd3986cbb9f559ccbfc6b1…' }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-commit-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-commit-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/commit-gate-challenge-mutations-PpPknO/src/hiding-challenge.test.ts:67:63\n    at async file:///home/user/"
       ],
-      "otherFailures": [],
+      "otherFailures": [
+        "worked programs salt search falls to 1/2 against a 32-byte blinder",
+        "worked programs recompute falls to 1/2 against Pedersen"
+      ],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/hiding-challenge.ts": "db93e39f886352acd695818e58d80134394223c7d5ece447ff4356d8116cba5b"
+        "src/hiding-challenge.ts": "131a0b4811410552f19bb26003ae85751de202409503ca6ce53ffc2da78f2ec9"
       },
       "killed": true
     },
@@ -129,15 +138,16 @@
       "name": "forgotten sticky failure",
       "owner": "hiding challenger commits once, and the failure is fatal",
       "failureMessages": [
-        "Error: promise resolved \"'4bf5122f344554c53bde2ebb8cd2b7e3d1600…'\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/src/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.CZzC1gGg.js:2178:33)\n    at _Assertion.propertyGetter (file:///home/claude/src/crypto-lab-commit-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/src/crypto-lab-commit-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/commit-gate-challenge-mutations-iTG20r/src/hiding-challenge.test.ts:68:57\n    at async "
+        "Error: promise resolved \"'4bf5122f344554c53bde2ebb8cd2b7e3d1600…'\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-commit-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-commit-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/commit-gate-challenge-mutations-PpPknO/src/hiding-challenge.test.ts:68:57\n    at async file:///home/user/"
       ],
       "otherFailures": [
-        "hiding challenger rejects a result while a query is outstanding, closes after finish, and accepts only 0 or 1"
+        "hiding challenger rejects a result while a query is outstanding, closes after finish, and accepts only 0 or 1",
+        "worked programs salt search falls to 1/2 against a 32-byte blinder"
       ],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/hiding-challenge.ts": "8d9e8763144ce899440e7c4ddda054694409c20bfc3ba10dcf9d25c26f23e2fa"
+        "src/hiding-challenge.ts": "0c37b4e2f94bbe1d3a529fc0345ac1eb5408137265bd3e47f5c7cbf0ab577694"
       },
       "killed": true
     },
@@ -145,13 +155,13 @@
       "name": "32-byte message accepted",
       "owner": "hiding challenger refuses malformed message pairs with exact messages",
       "failureMessages": [
-        "Error: promise resolved \"{ commitment: 'bdb339768bc5e4fecbe55…' }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/src/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.CZzC1gGg.js:2178:33)\n    at _Assertion.propertyGetter (file:///home/claude/src/crypto-lab-commit-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/src/crypto-lab-commit-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/commit-gate-challenge-mutations-iTG20r/src/hiding-challenge.test.ts:83:48\n    at async "
+        "Error: promise resolved \"{ commitment: 'bdb339768bc5e4fecbe55…' }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-commit-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-commit-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/commit-gate-challenge-mutations-PpPknO/src/hiding-challenge.test.ts:85:48\n    at async file:///home/user/"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/hiding-challenge.ts": "43df87053e3ebe5c83b3d107707298033e85ea72b22d2c626fdea8f2d2748ca8"
+        "src/hiding-challenge.ts": "e04f5b80fd65e680a99e92b95004c92bac5351e94da1b77e9bfe8959d95b8242"
       },
       "killed": true
     },
@@ -159,7 +169,7 @@
       "name": "equal messages accepted",
       "owner": "hiding challenger refuses malformed message pairs with exact messages",
       "failureMessages": [
-        "Error: promise resolved \"{ commitment: '0967115f2813a3541eaef…' }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/src/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.CZzC1gGg.js:2178:33)\n    at _Assertion.propertyGetter (file:///home/claude/src/crypto-lab-commit-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/src/crypto-lab-commit-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/commit-gate-challenge-mutations-iTG20r/src/hiding-challenge.test.ts:83:48\n    at async "
+        "Error: promise resolved \"{ commitment: '0967115f2813a3541eaef…' }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-commit-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-commit-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/commit-gate-challenge-mutations-PpPknO/src/hiding-challenge.test.ts:85:48\n    at async file:///home/user/"
       ],
       "otherFailures": [
         "hiding challenger both worlds give identical representations and identical exact errors"
@@ -167,7 +177,7 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/hiding-challenge.ts": "5d89e92f4576ebb46a41de9442ac6920e6c063311357d26452a58f761a6678c6"
+        "src/hiding-challenge.ts": "cbfec75f4dd501ed51e1b5b45ce410e031bf746396d7d28858c0b4622aadabf4"
       },
       "killed": true
     },
@@ -175,13 +185,13 @@
       "name": "513th hash permitted",
       "owner": "hiding challenger hashes up to 64 bytes and allows at most 512 hash calls",
       "failureMessages": [
-        "Error: promise resolved \"'6e340b9cffb37a989ca544e6bb780a2c78901…'\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/src/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.CZzC1gGg.js:2178:33)\n    at _Assertion.propertyGetter (file:///home/claude/src/crypto-lab-commit-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/src/crypto-lab-commit-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/commit-gate-challenge-mutations-iTG20r/src/hiding-challenge.test.ts:93:53\n    at async "
+        "Error: promise resolved \"'6e340b9cffb37a989ca544e6bb780a2c78901…'\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-commit-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-commit-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/commit-gate-challenge-mutations-PpPknO/src/hiding-challenge.test.ts:95:53\n    at async file:///home/user/"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/hiding-challenge.ts": "ec4984999d7019ab903268ffcb0e4ee19a064a9374ecadd806eda739c7f4c203"
+        "src/hiding-challenge.ts": "17f7c626645d9aa09e9d14a214c781e2995b39dfff23c8bfede0dcf3719834ac"
       },
       "killed": true
     },
@@ -189,13 +199,13 @@
       "name": "65-byte hash input accepted",
       "owner": "hiding challenger hashes up to 64 bytes and allows at most 512 hash calls",
       "failureMessages": [
-        "Error: promise resolved \"'98ce42deef51d40269d542f5314bef2c7468d…'\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/src/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.CZzC1gGg.js:2178:33)\n    at _Assertion.propertyGetter (file:///home/claude/src/crypto-lab-commit-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/src/crypto-lab-commit-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/commit-gate-challenge-mutations-iTG20r/src/hiding-challenge.test.ts:90:56\n    at async "
+        "Error: promise resolved \"'98ce42deef51d40269d542f5314bef2c7468d…'\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-commit-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-commit-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/commit-gate-challenge-mutations-PpPknO/src/hiding-challenge.test.ts:92:56\n    at async file:///home/user/"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/hiding-challenge.ts": "d4526a35d49fd1e4a2fe3933da5ed915719bc6cc578c5b16fcbeab98e9dc7e15"
+        "src/hiding-challenge.ts": "4336d1d50a7be33683baa78e4ad83114996df2d8a950f6a2be937acc9e7bd634"
       },
       "killed": true
     },
@@ -203,13 +213,13 @@
       "name": "scored with a query outstanding",
       "owner": "hiding challenger rejects a result while a query is outstanding, closes after finish, and accepts only 0 or 1",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/claude/src/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.CZzC1gGg.js:2001:114)\n    at Proxy.<anonymous> (file:///home/claude/src/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.CZzC1gGg.js:1656:14)\n    at Proxy.methodWrapper (file:///home/claude/src/crypto-lab-commit-gate/node_modules/chai/index.js:1737:25)\n    at /tmp/commit-gate-challenge-mutations-iTG20r/src/hiding-challenge.test.ts:99:34"
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-commit-gate/node_modules/chai/index.js:1737:25)\n    at /tmp/commit-gate-challenge-mutations-PpPknO/src/hiding-challenge.test.ts:128:34"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/hiding-challenge.ts": "c6dc638ba3f329e83bc6ea6249c6a03009e14a2620af5a92a6f2a02c9b6dbbb5"
+        "src/hiding-challenge.ts": "e223691911caaf304047dc4cea1462419af842632c08fd61eea931f641021607"
       },
       "killed": true
     },
@@ -217,13 +227,125 @@
       "name": "game stays open after finish",
       "owner": "hiding challenger rejects a result while a query is outstanding, closes after finish, and accepts only 0 or 1",
       "failureMessages": [
-        "Error: promise resolved \"'6e340b9cffb37a989ca544e6bb780a2c78901…'\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/src/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.CZzC1gGg.js:2178:33)\n    at _Assertion.propertyGetter (file:///home/claude/src/crypto-lab-commit-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/src/crypto-lab-commit-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/commit-gate-challenge-mutations-iTG20r/src/hiding-challenge.test.ts:103:53\n    at async"
+        "Error: promise resolved \"'6e340b9cffb37a989ca544e6bb780a2c78901…'\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-commit-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-commit-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/commit-gate-challenge-mutations-PpPknO/src/hiding-challenge.test.ts:132:53\n    at async file:///home/user"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/hiding-challenge.ts": "ce7e763cd99a40d6f8fb8b843d2d89386271212fb89b636cdc198069e2bf9fd7"
+        "src/hiding-challenge.ts": "bcb84766a6b6878c721c4c766a89e4c599a870e92f9941474c833aa48c6a84fb"
+      },
+      "killed": true
+    },
+    {
+      "name": "empty message accepted",
+      "owner": "hiding challenger refuses malformed message pairs with exact messages",
+      "failureMessages": [
+        "Error: promise resolved \"{ commitment: '3e23e8160039594a33894…' }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-commit-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-commit-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/commit-gate-challenge-mutations-PpPknO/src/hiding-challenge.test.ts:85:48\n    at async file:///home/user/"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "src/hiding-challenge.ts": "ad6f24aa622a0abae7acc04c6775a3cbbc3c3f4520e4f2d543a4c6ba71b9c0c5"
+      },
+      "killed": true
+    },
+    {
+      "name": "equal messages compared as text",
+      "owner": "hiding challenger refuses malformed message pairs with exact messages",
+      "failureMessages": [
+        "Error: promise resolved \"{ commitment: '83d544ccc223c057d2bf8…' }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-commit-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-commit-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/commit-gate-challenge-mutations-PpPknO/src/hiding-challenge.test.ts:85:48\n    at async file:///home/user/"
+      ],
+      "otherFailures": [
+        "worked programs recompute falls to 1/2 against Pedersen"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "src/hiding-challenge.ts": "ee9879dbbd8c33d90ae9e4c96b48edb423709c7f7d7fd16735b1134a63914157"
+      },
+      "killed": true
+    },
+    {
+      "name": "answer 2 accepted",
+      "owner": "hiding challenger rejects a result while a query is outstanding, closes after finish, and accepts only 0 or 1",
+      "failureMessages": [
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-commit-gate/node_modules/chai/index.js:1737:25)\n    at /tmp/commit-gate-challenge-mutations-PpPknO/src/hiding-challenge.test.ts:135:40\n    at async file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "src/hiding-challenge.ts": "ff748dede3ba4d10221dceee743ece69bc79c2ba68b75abeba87f8be1604f98c"
+      },
+      "killed": true
+    },
+    {
+      "name": "hash takes a plain array",
+      "owner": "hiding challenger hashes up to 64 bytes and allows at most 512 hash calls",
+      "failureMessages": [
+        "Error: promise resolved \"'8a798890fe93817163b10b5f7bd2ca4d25d84…'\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-commit-gate/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-commit-gate/node_modules/chai/index.js:1696:22)\n    at /tmp/commit-gate-challenge-mutations-PpPknO/src/hiding-challenge.test.ts:97:51\n    at async file:///home/user/"
+      ],
+      "otherFailures": [
+        "worked programs salt search falls to 1/2 against a 32-byte blinder"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "src/hiding-challenge.ts": "51088ee112f323021bfa91b246060e0ddc1f7490840068ce1d833eb43a05242c"
+      },
+      "killed": true
+    },
+    {
+      "name": "one-byte blinder grows to two bytes",
+      "owner": "hiding challenger draws one byte for the bit and a fresh blinder of the stated size for each world",
+      "failureMessages": [
+        "AssertionError: short-salt: expected [ 1, 2, 2 ] to deeply equal [ 1, 1, 1 ]\n    at /tmp/commit-gate-challenge-mutations-PpPknO/src/hiding-challenge.test.ts:106:27\n    at async file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "hiding challenger commits to m_b with the exhibit’s own constructions, for the bit drawn from one random byte",
+        "hiding challenger both worlds give identical representations and identical exact errors",
+        "worked programs salt search wins every game against a one-byte blinder",
+        "worked programs salt search falls to 1/2 against a 32-byte blinder"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "src/hiding-challenge.ts": "21776423c4f4aad84e4652f37ab9fdcfc2056ebfb16071e2d689a27b7a1bf92a"
+      },
+      "killed": true
+    },
+    {
+      "name": "32-byte blinder shrinks to one byte",
+      "owner": "hiding challenger draws one byte for the bit and a fresh blinder of the stated size for each world",
+      "failureMessages": [
+        "AssertionError: unsalted: expected [ 1, 1, 1 ] to deeply equal [ 1, 32, 32 ]\n    at /tmp/commit-gate-challenge-mutations-PpPknO/src/hiding-challenge.test.ts:106:27"
+      ],
+      "otherFailures": [
+        "hiding challenger commits to m_b with the exhibit’s own constructions, for the bit drawn from one random byte",
+        "hiding challenger draws every game from crypto randomness when no platform is injected",
+        "hiding challenger both worlds give identical representations and identical exact errors",
+        "worked programs salt search falls to 1/2 against a 32-byte blinder"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "src/hiding-challenge.ts": "518dbbcf997e88778c16e9b23b28900010a07075cbb62cc8e97b750c3090d00c"
+      },
+      "killed": true
+    },
+    {
+      "name": "game randomness is all zeros",
+      "owner": "hiding challenger draws every game from crypto randomness when no platform is injected",
+      "failureMessages": [
+        "AssertionError: expected 1 to be 2 // Object.is equality\n    at /tmp/commit-gate-challenge-mutations-PpPknO/src/hiding-challenge.test.ts:118:27\n    at async file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "src/hiding-challenge.ts": "472aaaf1b64b27a8bd03a1721fb8d3e0100e9d2f897a2156692d370070730dfe"
       },
       "killed": true
     },
@@ -231,18 +353,18 @@
       "name": "world-dependent error message",
       "owner": "hiding challenger both worlds give identical representations and identical exact errors",
       "failureMessages": [
-        "AssertionError: unsalted: expected 2 to be 1 // Object.is equality\n    at /tmp/commit-gate-challenge-mutations-iTG20r/src/hiding-challenge.test.ts:123:33\n    at async file:///home/claude/src/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20"
+        "AssertionError: unsalted: expected 2 to be 1 // Object.is equality\n    at /tmp/commit-gate-challenge-mutations-PpPknO/src/hiding-challenge.test.ts:152:33\n    at async file:///home/user/crypto-lab-commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/hiding-challenge.ts": "ede77abe6dbbaddb35b530f8fbdf46fcfbaa8c0c3b045ac818746d809aa8f9f6"
+        "src/hiding-challenge.ts": "ad62a41c0a194757806a9be14f7cd0e3aee37422c651ea93fded5a54287d3031"
       },
       "killed": true
     }
   ],
-  "restoredPassed": 12,
+  "restoredPassed": 14,
   "restored": true,
   "allKilled": true
 }

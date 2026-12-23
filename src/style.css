@@ -928,6 +928,13 @@ html[data-theme='dark'] .hv-key-c2 {
 /* This lab's gate fails on contrast axe cannot decide, and axe cannot decide text over the
    runner's gradient arrow. Use the native select arrow instead, over a solid background. */
 #attack-challenge.student-workspace select { appearance: auto; background-image: none; }
+/* The page draws inline code as a chip. Inside the panel that chip broke up the worked attack
+   line by line and boxed every value of the game record: show both as plain code text. */
+#attack-challenge pre code,
+#attack-challenge .student-query code { padding: 0; border: 0; border-radius: 0; background: none; font-size: inherit; }
+/* Many code fonts join -> <= === into one sign that a beginner cannot type. */
+#attack-challenge,
+#attack-challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
 
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {

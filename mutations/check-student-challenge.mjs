@@ -39,6 +39,13 @@ const owners = {
   "scored with a query outstanding": "rejects a result while a query is outstanding, closes after finish, and accepts only 0 or 1",
   "game stays open after finish": "rejects a result while a query is outstanding, closes after finish, and accepts only 0 or 1",
   "world-dependent error message": "both worlds give identical representations and identical exact errors",
+  "empty message accepted": "refuses malformed message pairs with exact messages",
+  "equal messages compared as text": "refuses malformed message pairs with exact messages",
+  "answer 2 accepted": "rejects a result while a query is outstanding, closes after finish, and accepts only 0 or 1",
+  "hash takes a plain array": "hashes up to 64 bytes and allows at most 512 hash calls",
+  "one-byte blinder grows to two bytes": "draws one byte for the bit and a fresh blinder of the stated size for each world",
+  "32-byte blinder shrinks to one byte": "draws one byte for the bit and a fresh blinder of the stated size for each world",
+  "game randomness is all zeros": "draws every game from crypto randomness when no platform is injected",
 };
 
 /** [name, [[file, before, after], ...]] — each anchor must occur exactly once. */
@@ -52,11 +59,18 @@ const mutations = [
   ["second commitment permitted", [[C, "if (used >= 1) throw", "if (used >= 2) throw"]]],
   ["forgotten sticky failure", [[C, "if (failure) throw failure;", "if (false) throw failure;"]]],
   ["32-byte message accepted", [[C, "b.length > MAX_MESSAGE_BYTES)", "b.length > MAX_MESSAGE_BYTES + 1)"]]],
-  ["equal messages accepted", [[C, "if (m0 === m1) throw", "if (m0 === m1 && m0 === '') throw"]]],
+  ["equal messages accepted", [[C, "if (b0.length === b1.length && b0.every(", "if (b0.length === -1 && b0.every("]]],
   ["513th hash permitted", [[C, "if (hashes >= HASH_LIMIT) throw", "if (hashes > HASH_LIMIT) throw"]]],
   ["65-byte hash input accepted", [[C, "raw.length > MAX_HASH_INPUT)", "raw.length > MAX_HASH_INPUT + 1)"]]],
   ["scored with a query outstanding", [[C, "if (pending !== 0) return fail(", "if (false) return fail("]]],
   ["game stays open after finish", [[C, "if (closed) throw new Error('This game is already closed.');", "if (closed && failure) throw new Error('This game is already closed.');"]]],
+  ["empty message accepted", [[C, "if (b.length < 1 || b.length", "if (b.length < 0 || b.length"]]],
+  ["equal messages compared as text", [[C, "if (b0.length === b1.length && b0.every((x, i) => x === b1[i])) throw", "if (m0 === m1) throw"]]],
+  ["answer 2 accepted", [[C, "if (raw !== 0 && raw !== 1) return fail(new TypeError('Return exactly 0 (m0 was committed) or 1 (m1 was committed).'));\n    return raw;", "if (raw !== 0 && raw !== 1 && raw !== 2) return fail(new TypeError('Return exactly 0 (m0 was committed) or 1 (m1 was committed).'));\n    return raw as 0 | 1;"]]],
+  ["hash takes a plain array", [[C, "if (!(raw instanceof Uint8Array)) throw", "if (!(raw instanceof Uint8Array || Array.isArray(raw))) throw"], [C, "input = raw.slice();", "input = Uint8Array.from(raw);"]]],
+  ["one-byte blinder grows to two bytes", [[C, "mode === 'short-salt' ? 1 : 32", "mode === 'short-salt' ? 2 : 32"]]],
+  ["32-byte blinder shrinks to one byte", [[C, "mode === 'short-salt' ? 1 : 32", "mode === 'pedersen' ? 32 : 1"]]],
+  ["game randomness is all zeros", [[C, "randomBytes: (n) => crypto.getRandomValues(new Uint8Array(n)) };", "randomBytes: (n) => new Uint8Array(n) };"]]],
   ["world-dependent error message", [[C, "failure ??= cause instanceof Error ? cause : new Error('The oracle failed.');", "failure ??= cause instanceof Error ? Object.assign(cause, { message: cause.message + (bit === 1 ? ' ' : '') }) : new Error('The oracle failed.');"]]],
 ];
 

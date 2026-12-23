@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { brokenCommitNoBlinding, bytesToHex, commitHash } from './hashcommit';
 import { commitPedersen } from './pedersen';
-import { createHidingChallenge, HASH_LIMIT, messageScalar, pointEncoding, type HidingMode, type HidingPlatform } from './hiding-challenge';
+import { createHidingChallenge, HASH_LIMIT, MODES, messageScalar, pointEncoding, type HidingMode, type HidingPlatform } from './hiding-challenge';
 import { RECOMPUTE_ATTACK, SALT_SEARCH_ATTACK } from './student-challenge';
 
 function seeded(seed: number): HidingPlatform {
@@ -77,6 +77,8 @@ describe('hiding challenger', () => {
       [{ m0: 'a', m1: 'b'.repeat(32) }, 'Each message must be 1 to 31 UTF-8 bytes.'],
       [{ m0: 'é'.repeat(16), m1: 'b' }, 'Each message must be 1 to 31 UTF-8 bytes.'],
       [{ m0: 'same', m1: 'same' }, 'm0 and m1 must differ.'],
+      // Two different strings, the same committed bytes: both lone surrogates encode to EF BF BD.
+      [{ m0: '\uD800', m1: '\uDC00' }, 'm0 and m1 must differ.'],
     ];
     for (const [raw, message] of cases) {
       const game = await createHidingChallenge('unsalted', seeded(2));
@@ -91,6 +93,33 @@ describe('hiding challenger', () => {
     const g2 = await createHidingChallenge('short-salt', seeded(4));
     for (let i = 0; i < HASH_LIMIT; i++) await g2.oracles.hash(Uint8Array.of(i & 0xff));
     await expect(g2.oracles.hash(new Uint8Array(1))).rejects.toThrow(`This game allows at most ${HASH_LIMIT} hash calls.`);
+    const g3 = await createHidingChallenge('short-salt', seeded(8));
+    await expect(g3.oracles.hash([121, 101, 115])).rejects.toThrow('hash expects a Uint8Array.');
+  });
+
+  it('draws one byte for the bit and a fresh blinder of the stated size for each world', async () => {
+    // unsalted draws two blinders that it never uses, so every exercise consumes randomness the same way.
+    const sizes: Record<HidingMode, number[]> = { unsalted: [1, 32, 32], 'short-salt': [1, 1, 1], salted: [1, 32, 32], pedersen: [1, 32, 32, 32, 32] };
+    for (const mode of MODES) {
+      const asked: number[] = [];
+      await createHidingChallenge(mode, { randomBytes: (n) => { asked.push(n); return Uint8Array.from({ length: n }, (_, i) => i + 1); } });
+      expect(asked, mode).toEqual(sizes[mode]);
+    }
+  });
+
+  it('draws every game from crypto randomness when no platform is injected', async () => {
+    const challenge = async (mode: HidingMode) => {
+      const game = await createHidingChallenge(mode);
+      return ((await game.oracles.challenge({ m0: 'yes', m1: 'no' })) as { commitment: string }).commitment;
+    };
+    const unsalted = new Set<string>();
+    for (let i = 0; i < 64; i++) unsalted.add(await challenge('unsalted'));
+    // Both worlds occur: one world in all 64 games has probability 2^-63.
+    expect(unsalted.size).toBe(2);
+    const salted = new Set<string>();
+    for (let i = 0; i < 16; i++) salted.add(await challenge('salted'));
+    // A fresh 32-byte blinder in every game: no two commitments repeat.
+    expect(salted.size).toBe(16);
   });
 
   it('rejects a result while a query is outstanding, closes after finish, and accepts only 0 or 1', async () => {

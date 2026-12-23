@@ -43,7 +43,7 @@ test.describe('student attack challenge', () => {
     await boot(page, 'dark');
     await select(page, 'hide-unsalted');
     await loadWorked(page);
-    await expect(page.locator('#student-reference-values')).toContainText('Success 1.');
+    await expect(page.locator('#student-reference-values')).toContainText('Success rate 1: the program wins every game.');
     expect(await runBatch(page, 10)).toBe(10);
     const download = page.waitForEvent('download');
     await page.locator('#student-export').click();
@@ -56,7 +56,7 @@ test.describe('student attack challenge', () => {
     expect(await runBatch(page, 10)).toBe(10);
     await select(page, 'hide-salted');
     await loadWorked(page);
-    await expect(page.locator('#student-reference-values')).toContainText('Success exactly 1/2.');
+    await expect(page.locator('#student-reference-values')).toContainText('Success rate 1/2 on average');
     // The rate itself is checked statistically in the unit tests; here the batch must run clean.
     await runBatch(page, 10);
     await expect(page.locator('#student-errors')).toHaveText('0');
@@ -66,18 +66,41 @@ test.describe('student attack challenge', () => {
   test('invalid calls and answers abort the batch', async ({ page }) => {
     await boot(page, 'dark');
     await select(page, 'hide-unsalted');
-    for (const code of [
-      "async function attack(oracle) { await oracle.challenge({ m0: 'a', m1: 'b' }); return 2; }",
-      "async function attack(oracle) { await oracle.challenge({ m0: 'a', m1: 'a' }); return 0; }",
-      "async function attack(oracle) { try { await oracle.hash(new Uint8Array(65)); } catch {} return 0; }"
+    for (const [code, words] of [
+      ["async function attack(oracle) { await oracle.challenge({ m0: 'a', m1: 'b' }); return 2; }", 'Return exactly 0 (m0 was committed) or 1 (m1 was committed).'],
+      ["async function attack(oracle) { await oracle.challenge({ m0: 'a', m1: 'a' }); return 0; }", 'm0 and m1 must differ.'],
+      // Two different strings with the same committed bytes (both lone surrogates encode to EF BF BD).
+      ["async function attack(oracle) { await oracle.challenge({ m0: '\\ud800', m1: '\\udc00' }); return 0; }", 'm0 and m1 must differ.'],
+      ["async function attack(oracle) { await oracle.challenge({ m0: 'a', m1: 'b' }); try { await oracle.challenge({ m0: 'a', m1: 'b' }); } catch {} return 0; }", 'This game commits once.'],
+      ["async function attack(oracle) { try { await oracle.hash(new Uint8Array(65)); } catch {} return 0; }", 'hash accepts at most 64 bytes.'],
+      ["async function attack(oracle) { await oracle.hash([1, 2, 3]); return 0; }", 'hash expects a Uint8Array.'],
+      ["async function attack(oracle) { for (let i = 0; i < 513; i++) await oracle.hash(Uint8Array.of(i & 255)); return 0; }", 'This game allows at most 512 hash calls.'],
     ]) {
       await page.locator('#student-code').fill(code);
       await page.locator('#student-run').click();
-      await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error');
+      await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 30_000 });
+      await expect(page.locator('#student-state')).toContainText(words);
       await expect(page.locator('#student-completed')).toHaveText('0');
       await expect(page.locator('#student-errors')).toHaveText('1');
       await expect(page.locator('#student-export')).toBeDisabled();
     }
+  });
+
+  test('the panel names this game’s two worlds and shows code without the page’s chip style', async ({ page }) => {
+    await boot(page, 'dark');
+    // The shared table is written for a real-or-random game; here bit b says which message was committed.
+    await expect(page.locator('#student-world-counts tbody th')).toHaveText(['Bit 1 · m1 committed', 'Bit 0 · m0 committed']);
+    await expect(page.locator('#attack-challenge')).not.toContainText('Random strings');
+    await select(page, 'hide-short-salt');
+    await loadWorked(page);
+    const worked = await page.locator('#student-worked-code').evaluate((e) => { const s = getComputedStyle(e); return [s.backgroundColor, s.paddingLeft]; });
+    expect(worked, 'worked attack drawn as one block, not a chip per line').toEqual(['rgba(0, 0, 0, 0)', '0px']);
+    await page.locator('#student-step').click();
+    await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'step', { timeout: 60_000 });
+    const record = page.locator('#student-trace .student-query code');
+    await expect(record.first()).toBeVisible();
+    expect(await record.evaluateAll((codes) => codes.map((e) => getComputedStyle(e).backgroundColor)), 'game record values without chips')
+      .toEqual(Array(await record.count()).fill('rgba(0, 0, 0, 0)'));
   });
 
   for (const viewport of [{ width: 1280, height: 900 }, NARROW]) {

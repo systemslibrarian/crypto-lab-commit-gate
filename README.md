@@ -33,14 +33,15 @@ The demo walks through six exhibits. The commit/open exhibit lets you **reveal a
 Students write their own attack on hiding in JavaScript, in the shared Crypto
 Lab student runner (`crypto-lab-hidden-bit`, pinned at a reviewed commit). The
 program names two messages, sees the commitment to one of them, and guesses
-which.
+which. A game is won when the guess is right; a program that only guesses wins
+1/2 of the games on average.
 
 - **No blinder, SHA-256(m):** recomputing the hash wins every game.
-- **One-byte blinder:** searching all 256 blinders wins every game.
-- **32-byte blinder:** the same search scores exactly 1/2 (computational hiding).
-- **Pedersen control:** every program scores exactly 1/2 (perfect hiding).
+- **One-byte blinder, SHA-256(r ‖ m):** searching all 256 blinders wins every game.
+- **32-byte blinder, SHA-256(r ‖ m):** the same search wins 1/2 of the games on average (computational hiding).
+- **Pedersen control, r·G + m·H:** every program wins 1/2 of the games on average (perfect hiding).
 
-The game, the predictions and the checker's 15 tested mutations are in
+The game, the predictions and the checker's 22 tested mutations are in
 [docs/attack-challenge.md](docs/attack-challenge.md).
 
 ## Sources

@@ -51,7 +51,9 @@ function parsePair(raw: unknown): { m0: string; m1: string; b0: Uint8Array; b1: 
   const b0 = encoder.encode(m0);
   const b1 = encoder.encode(m1);
   for (const b of [b0, b1]) if (b.length < 1 || b.length > MAX_MESSAGE_BYTES) throw new RangeError(`Each message must be 1 to ${MAX_MESSAGE_BYTES} UTF-8 bytes.`);
-  if (m0 === m1) throw new RangeError('m0 and m1 must differ.');
+  // Compare the bytes that are committed, not the JavaScript strings: two different strings with
+  // lone surrogates (for example '\uD800' and '\uDC00') both encode to EF BF BD.
+  if (b0.length === b1.length && b0.every((x, i) => x === b1[i])) throw new RangeError('m0 and m1 must differ.');
   return { m0, m1, b0, b1 };
 }
 
