@@ -16,6 +16,28 @@
     "note": "The hash-function standard for the hash-commitment comparison."
   },
   {
+    "label": "Generic collision and discrete-log search",
+    "citation": "Paul C. van Oorschot, Michael J. Wiener. Parallel Collision Search with Application to Hash Functions and Discrete Logarithms. Proceedings of the 2nd ACM Conference on Computer and Communications Security (CCS ’94), 1994, pp. 210-218.",
+    "doi": "10.1145/191177.191231",
+    "catalogId": "CL11323",
+    "checkedUtc": "2026-12-23",
+    "note": "Parallel collision search for hash-function collisions and, combining Pollard’s rho and lambda methods, for discrete logarithms in cyclic groups such as elliptic curves: the generic attacks on the binding of the SHA-256 commitment in Exhibit 2 and of the Pedersen commitment in Exhibit 4."
+  },
+  {
+    "label": "Coin flipping by telephone",
+    "citation": "Manuel Blum. Coin Flipping by Telephone: A Protocol for Solving Impossible Problems. ACM SIGACT News, vol. 15, no. 1, 1983, pp. 23-27.",
+    "doi": "10.1145/1008908.1008911",
+    "checkedUtc": "2026-12-23",
+    "note": "Poses the problem of two parties who do not trust each other flipping a fair coin over the telephone, and presents such coin flipping as a basic tool for protocol design; Exhibit 5’s coin flip solves the same problem with a hash commitment."
+  },
+  {
+    "label": "Why an abort can bias a coin flip",
+    "citation": "Richard Cleve. Limits on the Security of Coin Flips when Half the Processors Are Faulty. Proceedings of the 18th Annual ACM Symposium on Theory of Computing (STOC ’86), 1986, pp. 364-369.",
+    "doi": "10.1145/12130.12168",
+    "checkedUtc": "2026-12-23",
+    "note": "Proves that no coin-flipping protocol keeps its bit unbiased when at least half of the processors may be faulty, a limit that holds for two parties with one of them faulty: the setting of Exhibit 5, where Bob biases the completed flips by refusing to open."
+  },
+  {
     "label": "P-256 domain parameters",
     "citation": "Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023.",
     "doi": "10.6028/NIST.SP.800-186",
@@ -30,5 +52,13 @@
     "catalogId": "CL18903",
     "checkedUtc": "2026-12-22",
     "note": "Normative hash-to-curve reading for selecting production mappings when deriving independent commitment generators. The lab deliberately uses a teaching try-and-increment mapping and does not implement an RFC 9380 suite."
+  },
+  {
+    "label": "Side channels in hash-to-curve",
+    "citation": "Mathy Vanhoef, Eyal Ronen. Dragonblood: Analyzing the Dragonfly Handshake of WPA3 and EAP-pwd. 2020 IEEE Symposium on Security and Privacy (SP), 2020, pp. 517-533.",
+    "doi": "10.1109/sp40000.2020.00031",
+    "catalogId": "EP2019-0383",
+    "checkedUtc": "2026-12-23",
+    "note": "Side-channel attacks on the hash-to-curve password encoding of the WPA3 Dragonfly handshake, whose leaks let an attacker brute-force the password: the kind of leak behind the lab’s warning that its try-and-increment derivation of H is for teaching only."
   }
 ]

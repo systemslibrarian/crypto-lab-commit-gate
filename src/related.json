@@ -1,0 +1,22 @@
+[
+  {
+    "id": "bulletproofs",
+    "title": "Bulletproofs"
+  },
+  {
+    "id": "vss-gate",
+    "title": "VSS Gate"
+  },
+  {
+    "id": "zk-proof-lab",
+    "title": "ZK Proof Lab"
+  },
+  {
+    "id": "snark-arena",
+    "title": "SNARK Arena"
+  },
+  {
+    "id": "frost-threshold",
+    "title": "FROST Threshold"
+  }
+]

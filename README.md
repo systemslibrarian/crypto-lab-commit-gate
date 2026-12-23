@@ -68,13 +68,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-- [crypto-lab-bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/) — range proofs built directly on Pedersen commitments over ristretto255.
-- [crypto-lab-vss-gate](https://systemslibrarian.github.io/crypto-lab-vss-gate/) — Feldman and Pedersen verifiable secret sharing, which use commitments to detect cheating.
-- [crypto-lab-zk-proof-lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/) — Schnorr commitments and Fiat-Shamir, commitments inside an interactive proof.
-- [crypto-lab-snark-arena](https://systemslibrarian.github.io/crypto-lab-snark-arena/) — zk-SNARKs whose proving systems rely on polynomial commitments.
-- [crypto-lab-frost-threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/) — FROST threshold signing, which uses nonce and VSS commitments across rounds.
-
 ---
 
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
@@ -85,11 +78,29 @@ npm run dev
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Pedersen construction lineage.** Torben Pryds Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology — CRYPTO ’91, 1992, pp. 129-140. [doi:10.1007/3-540-46766-1_9](https://doi.org/10.1007/3-540-46766-1_9). The original verifiable-sharing paper that introduces the commitment construction.
 - **SHA-256 commitment component.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The hash-function standard for the hash-commitment comparison.
+- **Generic collision and discrete-log search.** Paul C. van Oorschot, Michael J. Wiener. Parallel Collision Search with Application to Hash Functions and Discrete Logarithms. Proceedings of the 2nd ACM Conference on Computer and Communications Security (CCS ’94), 1994, pp. 210-218. [doi:10.1145/191177.191231](https://doi.org/10.1145/191177.191231). Parallel collision search for hash-function collisions and, combining Pollard’s rho and lambda methods, for discrete logarithms in cyclic groups such as elliptic curves: the generic attacks on the binding of the SHA-256 commitment in Exhibit 2 and of the Pedersen commitment in Exhibit 4.
+- **Coin flipping by telephone.** Manuel Blum. Coin Flipping by Telephone: A Protocol for Solving Impossible Problems. ACM SIGACT News, vol. 15, no. 1, 1983, pp. 23-27. [doi:10.1145/1008908.1008911](https://doi.org/10.1145/1008908.1008911). Poses the problem of two parties who do not trust each other flipping a fair coin over the telephone, and presents such coin flipping as a basic tool for protocol design; Exhibit 5’s coin flip solves the same problem with a hash commitment.
+- **Why an abort can bias a coin flip.** Richard Cleve. Limits on the Security of Coin Flips when Half the Processors Are Faulty. Proceedings of the 18th Annual ACM Symposium on Theory of Computing (STOC ’86), 1986, pp. 364-369. [doi:10.1145/12130.12168](https://doi.org/10.1145/12130.12168). Proves that no coin-flipping protocol keeps its bit unbiased when at least half of the processors may be faulty, a limit that holds for two parties with one of them faulty: the setting of Exhibit 5, where Bob biases the completed flips by refusing to open.
 - **P-256 domain parameters.** Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. [doi:10.6028/NIST.SP.800-186](https://doi.org/10.6028/NIST.SP.800-186). Defines the P-256 curve domain parameters used by the Pedersen commitment implementation. Pedersen’s construction and assumptions remain the separate commitment reference.
 - **Hashing identities to curve points.** A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, IRTF, 2023. [doi:10.17487/RFC9380](https://doi.org/10.17487/RFC9380). Normative hash-to-curve reading for selecting production mappings when deriving independent commitment generators. The lab deliberately uses a teaching try-and-increment mapping and does not implement an RFC 9380 suite.
+- **Side channels in hash-to-curve.** Mathy Vanhoef, Eyal Ronen. Dragonblood: Analyzing the Dragonfly Handshake of WPA3 and EAP-pwd. 2020 IEEE Symposium on Security and Privacy (SP), 2020, pp. 517-533. [doi:10.1109/sp40000.2020.00031](https://doi.org/10.1109/sp40000.2020.00031). Side-channel attacks on the hash-to-curve password encoding of the WPA3 Dragonfly handshake, whose leaks let an attacker brute-force the password: the kind of leak behind the lab’s warning that its try-and-increment derivation of H is for teaching only.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/)
+- [VSS Gate](https://systemslibrarian.github.io/crypto-lab-vss-gate/)
+- [ZK Proof Lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/)
+- [SNARK Arena](https://systemslibrarian.github.io/crypto-lab-snark-arena/)
+- [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/)
+
+<!-- END GENERATED RELATED DEMOS -->

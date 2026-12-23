@@ -88,6 +88,70 @@
       "checkedUtc": "2026-12-22T02:53:05.408818+00:00",
       "catalogRowAtCheck": 43936,
       "catalogIdentityStatus": "Exact DOI and title matched to the current Master Catalog on 2026-12-22. Bibliographic identity only."
+    },
+    {
+      "doi": "10.1145/191177.191231",
+      "title": "Parallel collision search with application to hash functions and discrete logarithms",
+      "authors": [
+        "Paul C. van Oorschot",
+        "Michael J. Wiener"
+      ],
+      "year": 1994,
+      "venue": "Proceedings of the 2nd ACM Conference on Computer and Communications Security (CCS ’94)",
+      "publisher": "Association for Computing Machinery",
+      "pages": "210-218",
+      "catalogId": "CL11323",
+      "citation": "Paul C. van Oorschot, Michael J. Wiener. Parallel Collision Search with Application to Hash Functions and Discrete Logarithms. Proceedings of the 2nd ACM Conference on Computer and Communications Security (CCS ’94), 1994, pp. 210-218.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/191177.191231",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title, year 1994 and first author matched to the Master Catalog row on 2026-12-23. Bibliographic identity only."
+    },
+    {
+      "doi": "10.1145/1008908.1008911",
+      "title": "Coin flipping by telephone a protocol for solving impossible problems",
+      "authors": [
+        "Manuel Blum"
+      ],
+      "year": 1983,
+      "venue": "ACM SIGACT News, vol. 15, no. 1",
+      "publisher": "Association for Computing Machinery",
+      "pages": "23-27",
+      "citation": "Manuel Blum. Coin Flipping by Telephone: A Protocol for Solving Impossible Problems. ACM SIGACT News, vol. 15, no. 1, 1983, pp. 23-27.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1008908.1008911",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "Not in the Master Catalog under this DOI. The catalog row CL16120 is the CRYPTO 1981 version, “Coin Flipping by Telephone”, with no DOI; its title and year differ, so no catalogId is given."
+    },
+    {
+      "doi": "10.1145/12130.12168",
+      "title": "Limits on the security of coin flips when half the processors are faulty",
+      "authors": [
+        "Richard Cleve"
+      ],
+      "year": 1986,
+      "venue": "Proceedings of the 18th Annual ACM Symposium on Theory of Computing (STOC ’86)",
+      "publisher": "Association for Computing Machinery",
+      "pages": "364-369",
+      "citation": "Richard Cleve. Limits on the Security of Coin Flips when Half the Processors Are Faulty. Proceedings of the 18th Annual ACM Symposium on Theory of Computing (STOC ’86), 1986, pp. 364-369.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/12130.12168",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "Not in the Master Catalog; checked against OpenAlex only."
+    },
+    {
+      "doi": "10.1109/sp40000.2020.00031",
+      "title": "Dragonblood: Analyzing the Dragonfly Handshake of WPA3 and EAP-pwd",
+      "authors": [
+        "Mathy Vanhoef",
+        "Eyal Ronen"
+      ],
+      "year": 2020,
+      "venue": "2020 IEEE Symposium on Security and Privacy (SP)",
+      "publisher": "IEEE Computer Society",
+      "pages": "517-533",
+      "catalogId": "EP2019-0383",
+      "citation": "Mathy Vanhoef, Eyal Ronen. Dragonblood: Analyzing the Dragonfly Handshake of WPA3 and EAP-pwd. 2020 IEEE Symposium on Security and Privacy (SP), 2020, pp. 517-533.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp40000.2020.00031",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title and first author matched to the Master Catalog row on 2026-12-23; the catalog row carries the 2019 ePrint year, the DOI is the 2020 proceedings version."
     }
   ],
   "catalogSelection": {
