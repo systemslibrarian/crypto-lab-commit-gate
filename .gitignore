@@ -3,3 +3,7 @@ dist/
 /test-results/
 /playwright-report/
 chat.md
+
+# Python kit caches
+__pycache__/
+*.py[cod]

@@ -1,0 +1,594 @@
+{
+  "pointH": "0475a1958ece127fc2b2fa81e79192baecc2deade4022271201e7bb89b7782cb694145d13faa478f4fcef593745a39bfd36cccd77e104c35845d1c3a5286890e5e",
+  "games": [
+    {
+      "mode": "unsalted",
+      "draws": [
+        "fe",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5"
+      ],
+      "messages": {
+        "m0": "yes",
+        "m1": "no"
+      },
+      "bit": 0,
+      "commitment": "8a798890fe93817163b10b5f7bd2ca4d25d84c52739a645a889c173eee7d9d3d"
+    },
+    {
+      "mode": "unsalted",
+      "draws": [
+        "03",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5"
+      ],
+      "messages": {
+        "m0": "yes",
+        "m1": "no"
+      },
+      "bit": 1,
+      "commitment": "9390298f3fb0c5b160498935d79cb139aef28e1c47358b4bbba61862b9c26e59"
+    },
+    {
+      "mode": "unsalted",
+      "draws": [
+        "fe",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5"
+      ],
+      "messages": {
+        "m0": "z",
+        "m1": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "bit": 0,
+      "commitment": "594e519ae499312b29433b7dd8a97ff068defcba9755b6d5d00e84c524d67b06"
+    },
+    {
+      "mode": "unsalted",
+      "draws": [
+        "03",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5"
+      ],
+      "messages": {
+        "m0": "z",
+        "m1": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "bit": 1,
+      "commitment": "61c60b487d1a921e0bcc9bf853dda0fb159b30bf57b2e2d2c753b00be15b5a09"
+    },
+    {
+      "mode": "unsalted",
+      "draws": [
+        "fe",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5"
+      ],
+      "messages": {
+        "m0": "\u0000a",
+        "m1": "hé€"
+      },
+      "bit": 0,
+      "commitment": "022a6979e6dab7aa5ae4c3e5e45f7e977112a7e63593820dbec1ec738a24f93c"
+    },
+    {
+      "mode": "unsalted",
+      "draws": [
+        "03",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5"
+      ],
+      "messages": {
+        "m0": "\u0000a",
+        "m1": "hé€"
+      },
+      "bit": 1,
+      "commitment": "295481c64a450d830f645d05cdffd7ef9f09d53691872548ff04345a458af99b"
+    },
+    {
+      "mode": "unsalted",
+      "draws": [
+        "fe",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5"
+      ],
+      "messages": {
+        "m0": "\ud800",
+        "m1": "😀"
+      },
+      "bit": 0,
+      "commitment": "83d544ccc223c057d2bf80d3f2a32982c32c3c0db8e2674820da5064783fb097"
+    },
+    {
+      "mode": "unsalted",
+      "draws": [
+        "03",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5"
+      ],
+      "messages": {
+        "m0": "\ud800",
+        "m1": "😀"
+      },
+      "bit": 1,
+      "commitment": "f0443a342c5ef54783a111b51ba56c938e474c32324d90c3a60c9c8e3a37e2d9"
+    },
+    {
+      "mode": "short-salt",
+      "draws": [
+        "fe",
+        "0b",
+        "5a"
+      ],
+      "messages": {
+        "m0": "yes",
+        "m1": "no"
+      },
+      "bit": 0,
+      "commitment": "cffeeaed53a792f3613c8ac93ce09997dc0af63aa26c3d1e3eb610ee447b8dee"
+    },
+    {
+      "mode": "short-salt",
+      "draws": [
+        "03",
+        "0b",
+        "5a"
+      ],
+      "messages": {
+        "m0": "yes",
+        "m1": "no"
+      },
+      "bit": 1,
+      "commitment": "45f1bf000b7027354af7049b351c2e0aa23f5cfdf4cb09ff4cbfb5b237c81107"
+    },
+    {
+      "mode": "short-salt",
+      "draws": [
+        "fe",
+        "0b",
+        "5a"
+      ],
+      "messages": {
+        "m0": "z",
+        "m1": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "bit": 0,
+      "commitment": "722e679854f467f3687ffc3041277eb74b09ee1b0f772e534857031d65145109"
+    },
+    {
+      "mode": "short-salt",
+      "draws": [
+        "03",
+        "0b",
+        "5a"
+      ],
+      "messages": {
+        "m0": "z",
+        "m1": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "bit": 1,
+      "commitment": "2d88091f51b560af1fac0411f81278d437bb902e0d391f7a71fd80f90cf408b4"
+    },
+    {
+      "mode": "short-salt",
+      "draws": [
+        "fe",
+        "0b",
+        "5a"
+      ],
+      "messages": {
+        "m0": "\u0000a",
+        "m1": "hé€"
+      },
+      "bit": 0,
+      "commitment": "603843c6bb5777de78b5eefba9e6d4e0acc29cfd7f2441b9c3026b6deaea21c2"
+    },
+    {
+      "mode": "short-salt",
+      "draws": [
+        "03",
+        "0b",
+        "5a"
+      ],
+      "messages": {
+        "m0": "\u0000a",
+        "m1": "hé€"
+      },
+      "bit": 1,
+      "commitment": "6ddabaf2f0384f177f914397228ac7868515abb9d78a44ee75549b65f2748fe7"
+    },
+    {
+      "mode": "short-salt",
+      "draws": [
+        "fe",
+        "0b",
+        "5a"
+      ],
+      "messages": {
+        "m0": "\ud800",
+        "m1": "😀"
+      },
+      "bit": 0,
+      "commitment": "9f740315df332126d2f9b710dfea039210d6bcca24463a1e068cb53d30722a08"
+    },
+    {
+      "mode": "short-salt",
+      "draws": [
+        "03",
+        "0b",
+        "5a"
+      ],
+      "messages": {
+        "m0": "\ud800",
+        "m1": "😀"
+      },
+      "bit": 1,
+      "commitment": "7db51e5045646c888a02f01e95e3d424fb7c47998fc36f5b2a75597797c4424a"
+    },
+    {
+      "mode": "salted",
+      "draws": [
+        "fe",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5"
+      ],
+      "messages": {
+        "m0": "yes",
+        "m1": "no"
+      },
+      "bit": 0,
+      "commitment": "2532cb9d191148f760b957ca0930456567ffd9f019073868cb0feffb2971d242"
+    },
+    {
+      "mode": "salted",
+      "draws": [
+        "03",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5"
+      ],
+      "messages": {
+        "m0": "yes",
+        "m1": "no"
+      },
+      "bit": 1,
+      "commitment": "4a01e99c2c133369c0e06c9486a33abdf8536f6ab884bef79942d09c43ec91de"
+    },
+    {
+      "mode": "salted",
+      "draws": [
+        "fe",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5"
+      ],
+      "messages": {
+        "m0": "z",
+        "m1": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "bit": 0,
+      "commitment": "440c51e94bcf093ff49180e2044137c4b0f7f4d5a75b1973421920eb71febd53"
+    },
+    {
+      "mode": "salted",
+      "draws": [
+        "03",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5"
+      ],
+      "messages": {
+        "m0": "z",
+        "m1": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "bit": 1,
+      "commitment": "d93080a4e052b1f2cf9c44cc8ce07c9434f335919b7c6b6c93d96f21857d247f"
+    },
+    {
+      "mode": "salted",
+      "draws": [
+        "fe",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5"
+      ],
+      "messages": {
+        "m0": "\u0000a",
+        "m1": "hé€"
+      },
+      "bit": 0,
+      "commitment": "c4285206b75c49100079344a23ecf1df719b62ee2d12468562126184e8b5503e"
+    },
+    {
+      "mode": "salted",
+      "draws": [
+        "03",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5"
+      ],
+      "messages": {
+        "m0": "\u0000a",
+        "m1": "hé€"
+      },
+      "bit": 1,
+      "commitment": "c1692bf1e6d97bc4ff9a42b0cd5ae6e9be859040b268e75bd2502bfb9a385fc1"
+    },
+    {
+      "mode": "salted",
+      "draws": [
+        "fe",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5"
+      ],
+      "messages": {
+        "m0": "\ud800",
+        "m1": "😀"
+      },
+      "bit": 0,
+      "commitment": "133013a05d53e9c8ef4de482c85f640ab40a6f7e601a5056d8dd2d81fc6d037d"
+    },
+    {
+      "mode": "salted",
+      "draws": [
+        "03",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5"
+      ],
+      "messages": {
+        "m0": "\ud800",
+        "m1": "😀"
+      },
+      "bit": 1,
+      "commitment": "81066a81b4064cbb7cc4337cfe33bcd9db75434f33168c28855efc14c25b1d67"
+    },
+    {
+      "mode": "pedersen",
+      "draws": [
+        "fe",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "052a4f7499bee3082d52779cc1e60b30557a9fc4e90e33587da2c7ec11365b80",
+        "aacff4193e6388add2f71c41668bb0d5fa1f44698eb3d8fd22476c91b6db0025"
+      ],
+      "messages": {
+        "m0": "yes",
+        "m1": "no"
+      },
+      "bit": 0,
+      "commitment": "042c5116d3e879710d6811b80f881d3419e56fc2d59b5b89d73f8e6a4ffe9cdadbddb4ab3058f472139ff179817e42adb83046c5c2142ca9b02930b030ef66483b"
+    },
+    {
+      "mode": "pedersen",
+      "draws": [
+        "03",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "052a4f7499bee3082d52779cc1e60b30557a9fc4e90e33587da2c7ec11365b80",
+        "aacff4193e6388add2f71c41668bb0d5fa1f44698eb3d8fd22476c91b6db0025"
+      ],
+      "messages": {
+        "m0": "yes",
+        "m1": "no"
+      },
+      "bit": 1,
+      "commitment": "048535b65205bba6dc48e7ef6413d8b53d2b15578771369eaf7c7c85d35d9cd88973a3aa2c3e0d5465222538512c6640da377aef4327bbe6b4c9535a593f0045c4"
+    },
+    {
+      "mode": "pedersen",
+      "draws": [
+        "fe",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "052a4f7499bee3082d52779cc1e60b30557a9fc4e90e33587da2c7ec11365b80",
+        "aacff4193e6388add2f71c41668bb0d5fa1f44698eb3d8fd22476c91b6db0025"
+      ],
+      "messages": {
+        "m0": "z",
+        "m1": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "bit": 0,
+      "commitment": "04bb3dff52db72317e5583c64cdac977481739dc2c991d2c33fbd4fbd8830eea548a9721a4be4fada063db03fe3c5c4541b1df436cbda3595b67c5a2547a1a7868"
+    },
+    {
+      "mode": "pedersen",
+      "draws": [
+        "03",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "052a4f7499bee3082d52779cc1e60b30557a9fc4e90e33587da2c7ec11365b80",
+        "aacff4193e6388add2f71c41668bb0d5fa1f44698eb3d8fd22476c91b6db0025"
+      ],
+      "messages": {
+        "m0": "z",
+        "m1": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "bit": 1,
+      "commitment": "04e4101e0c609daec27a62a7c8978397ade19d424546c145253b36ae7c00907fde9aed6e7aa15aa6c58548b1131ffba5ef8c6dfe157e9010f2a1b9d4ef9e39fa40"
+    },
+    {
+      "mode": "pedersen",
+      "draws": [
+        "fe",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "052a4f7499bee3082d52779cc1e60b30557a9fc4e90e33587da2c7ec11365b80",
+        "aacff4193e6388add2f71c41668bb0d5fa1f44698eb3d8fd22476c91b6db0025"
+      ],
+      "messages": {
+        "m0": "\u0000a",
+        "m1": "hé€"
+      },
+      "bit": 0,
+      "commitment": "048ec2288519d5a40cdffe4dd0f82d9c548b8afafc1489bb34862253422f812f2401f0dc50685b435f187bbd8878354ea841ecdb73ee8f55376bdff143a7f4e942"
+    },
+    {
+      "mode": "pedersen",
+      "draws": [
+        "03",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "052a4f7499bee3082d52779cc1e60b30557a9fc4e90e33587da2c7ec11365b80",
+        "aacff4193e6388add2f71c41668bb0d5fa1f44698eb3d8fd22476c91b6db0025"
+      ],
+      "messages": {
+        "m0": "\u0000a",
+        "m1": "hé€"
+      },
+      "bit": 1,
+      "commitment": "04307a9bd3c89c4200f9ff8c1ff623b9912d75870d11531bd6d6739e9f23eb3200df5583deb963c4ea5a2c9891e405689edd26bf10f111323a378e15dca2142990"
+    },
+    {
+      "mode": "pedersen",
+      "draws": [
+        "fe",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "052a4f7499bee3082d52779cc1e60b30557a9fc4e90e33587da2c7ec11365b80",
+        "aacff4193e6388add2f71c41668bb0d5fa1f44698eb3d8fd22476c91b6db0025"
+      ],
+      "messages": {
+        "m0": "\ud800",
+        "m1": "😀"
+      },
+      "bit": 0,
+      "commitment": "04809171f92d791cdd3aea8b3e5e4df9dbe6a93356d8bbb04db525b520012e067ac6de345ef963e8cba31add974c4e52222da461ac979551e06c6c5fd052959db3"
+    },
+    {
+      "mode": "pedersen",
+      "draws": [
+        "03",
+        "0b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186",
+        "5a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "052a4f7499bee3082d52779cc1e60b30557a9fc4e90e33587da2c7ec11365b80",
+        "aacff4193e6388add2f71c41668bb0d5fa1f44698eb3d8fd22476c91b6db0025"
+      ],
+      "messages": {
+        "m0": "\ud800",
+        "m1": "😀"
+      },
+      "bit": 1,
+      "commitment": "04d124c584fd7b538b7232c47986dc0f3f6c1676437da82be9074e84b840413f27499dce6389769c22bd77c3f710c01b7fe52c27795c3ea572ff126620bc926635"
+    }
+  ],
+  "refusals": [
+    {
+      "messages": null,
+      "error": "challenge expects one dict: {\"m0\": ..., \"m1\": ...}."
+    },
+    {
+      "messages": "yes",
+      "error": "challenge expects one dict: {\"m0\": ..., \"m1\": ...}."
+    },
+    {
+      "messages": 7,
+      "error": "challenge expects one dict: {\"m0\": ..., \"m1\": ...}."
+    },
+    {
+      "messages": [
+        "yes",
+        "no"
+      ],
+      "error": "challenge expects one dict: {\"m0\": ..., \"m1\": ...}."
+    },
+    {
+      "messages": {},
+      "error": "m0 and m1 must be strings."
+    },
+    {
+      "messages": {
+        "m0": "yes"
+      },
+      "error": "m0 and m1 must be strings."
+    },
+    {
+      "messages": {
+        "m0": "yes",
+        "m1": 2
+      },
+      "error": "m0 and m1 must be strings."
+    },
+    {
+      "messages": {
+        "m0": "",
+        "m1": "no"
+      },
+      "error": "Each message must be 1 to 31 UTF-8 bytes."
+    },
+    {
+      "messages": {
+        "m0": "yes",
+        "m1": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "error": "Each message must be 1 to 31 UTF-8 bytes."
+    },
+    {
+      "messages": {
+        "m0": "éééééééééééééééé",
+        "m1": "no"
+      },
+      "error": "Each message must be 1 to 31 UTF-8 bytes."
+    },
+    {
+      "messages": {
+        "m0": "same",
+        "m1": "same"
+      },
+      "error": "m0 and m1 must differ."
+    },
+    {
+      "messages": {
+        "m0": "\ud800",
+        "m1": "\udc00"
+      },
+      "error": "m0 and m1 must differ."
+    }
+  ],
+  "hashes": [
+    {
+      "data": "",
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "data": "796573",
+      "digest": "8a798890fe93817163b10b5f7bd2ca4d25d84c52739a645a889c173eee7d9d3d"
+    },
+    {
+      "data": "01264b7095badf04294e7398bde2072c51769bc0e50a2f54799ec3e80d32577ca1c6eb10355a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c",
+      "digest": "5bb66824a76ee67111e30e192307e440af023bc8267a6c264ad416ddc50385d9"
+    }
+  ],
+  "intervals": [
+    {
+      "wins": 0,
+      "trials": 50,
+      "advantage": -1,
+      "low": -1,
+      "high": -0.8573048017332825
+    },
+    {
+      "wins": 26,
+      "trials": 50,
+      "advantage": 0.040000000000000036,
+      "low": -0.22976510219910784,
+      "high": 0.3040572942684392
+    },
+    {
+      "wins": 50,
+      "trials": 50,
+      "advantage": 1,
+      "low": 0.8573048017332827,
+      "high": 1
+    },
+    {
+      "wins": 250,
+      "trials": 500,
+      "advantage": 0,
+      "low": -0.08731746939503138,
+      "high": 0.08731746939503138
+    }
+  ]
+}

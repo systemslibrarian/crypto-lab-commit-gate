@@ -268,7 +268,7 @@ const EXHIBIT_STRIP = `
           <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Pedersen &amp; the Homomorphic Superpower</a></li>
           <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Sealed-Bid Auction</a></li>
           <li><a class="exhibit-strip-item" href="#exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> Where Commitments Appear</a></li>
-          <li><a class="exhibit-strip-item" href="#attack-challenge"><span class="exhibit-strip-num" aria-hidden="true">07</span> Challenge</a></li>
+          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">07</span> Challenge</a></li>
         </ol>
       </nav>`;
 
@@ -306,7 +306,7 @@ const render = (announceText?: string): void => {
         </aside>
       </header>
 
-      <p class="challenge-callout"><a href="#attack-challenge">🎯 Challenge — write your own attack in JavaScript and measure it →</a></p>
+      <p class="challenge-callout"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></p>
 ${EXHIBIT_STRIP}
 
       <div class="primer-card">
@@ -937,6 +937,15 @@ const bindEvents = (): void => {
 
 render();
 mountHidingChallenge(app);
+
+/** Links from before the Challenge had its standard name still reach it. */
+const redirectLegacyChallengeHash = (): void => {
+  if (location.hash !== '#attack-challenge' && location.hash !== '#student-adversary') return;
+  history.replaceState(null, '', '#challenge');
+  document.getElementById('challenge')?.scrollIntoView({ block: 'start' });
+};
+redirectLegacyChallengeHash();
+window.addEventListener('hashchange', redirectLegacyChallengeHash);
 
 let stripFrame = 0;
 window.addEventListener(

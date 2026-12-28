@@ -1,5 +1,5 @@
 /**
- * Hiding challenge for the student Attack Challenge (IND game).
+ * Hiding game for the Python Challenge (IND game). python/oracle.py plays the same game.
  *
  * The program names two messages m0 and m1. The challenger draws a fair bit b,
  * commits to m_b and returns only the commitment. The program guesses b.
@@ -45,13 +45,13 @@ export function pointEncoding(p: EcPoint): string {
 }
 
 function parsePair(raw: unknown): { m0: string; m1: string; b0: Uint8Array; b1: Uint8Array } {
-  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) throw new TypeError('challenge expects { m0, m1 }.');
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) throw new TypeError('challenge expects one dict: {"m0": ..., "m1": ...}.');
   const { m0, m1 } = raw as Record<string, unknown>;
   if (typeof m0 !== 'string' || typeof m1 !== 'string') throw new TypeError('m0 and m1 must be strings.');
   const b0 = encoder.encode(m0);
   const b1 = encoder.encode(m1);
   for (const b of [b0, b1]) if (b.length < 1 || b.length > MAX_MESSAGE_BYTES) throw new RangeError(`Each message must be 1 to ${MAX_MESSAGE_BYTES} UTF-8 bytes.`);
-  // Compare the bytes that are committed, not the JavaScript strings: two different strings with
+  // Compare the bytes that are committed, not the strings: two different strings with
   // lone surrogates (for example '\uD800' and '\uDC00') both encode to EF BF BD.
   if (b0.length === b1.length && b0.every((x, i) => x === b1[i])) throw new RangeError('m0 and m1 must differ.');
   return { m0, m1, b0, b1 };
@@ -120,7 +120,7 @@ export async function createHidingChallenge(mode: HidingMode, platform: HidingPl
         checkOpen();
         let input: Uint8Array;
         try {
-          if (!(raw instanceof Uint8Array)) throw new TypeError('hash expects a Uint8Array.');
+          if (!(raw instanceof Uint8Array)) throw new TypeError('hash expects bytes.');
           if (raw.length > MAX_HASH_INPUT) throw new RangeError(`hash accepts at most ${MAX_HASH_INPUT} bytes.`);
           if (hashes >= HASH_LIMIT) throw new RangeError(`This game allows at most ${HASH_LIMIT} hash calls.`);
           hashes += 1;

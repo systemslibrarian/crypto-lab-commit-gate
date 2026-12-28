@@ -14,7 +14,7 @@ crypto-lab-commit-gate is a browser demo of SHA-256 hash commitments and Pederse
 
 **[systemslibrarian.github.io/crypto-lab-commit-gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/)**
 
-The demo walks through six exhibits. The commit/open exhibit lets you **reveal a different message than you sealed and watch verification reject it**. The binding exhibit counts alternative openings tested against one fixed commitment per batch. The separate ≈ 2¹²⁸ SHA-256 birthday benchmark applies when both inputs can be chosen freely ([NIST hash-function security strengths](https://csrc.nist.gov/projects/hash-functions#security-strengths)). The hiding exhibit compares a salted hash commitment with a broken unblinded construction and states the limits of its one-bit sampling experiment. The Pedersen exhibit adds commitments over live P-256 arithmetic and draws their sum. In Exhibit 5, the auction verifies each bid opening but explicitly acknowledges non-reveal; the coin-flip exercise makes Bob commit a bit before Alice chooses hers, then tests honest opening, a rejected changed opening, and selective withholding. A four-case table shows that opening only on result 0 aborts two of four uniformly chosen bit pairs; the display records aborts separately from completed flips. Unit and browser tests cover these outcomes.
+The demo walks through six exhibits and ends with a Challenge, where you write your own attack in Python. The commit/open exhibit lets you **reveal a different message than you sealed and watch verification reject it**. The binding exhibit counts alternative openings tested against one fixed commitment per batch. The separate ≈ 2¹²⁸ SHA-256 birthday benchmark applies when both inputs can be chosen freely ([NIST hash-function security strengths](https://csrc.nist.gov/projects/hash-functions#security-strengths)). The hiding exhibit compares a salted hash commitment with a broken unblinded construction and states the limits of its one-bit sampling experiment. The Pedersen exhibit adds commitments over live P-256 arithmetic and draws their sum. In Exhibit 5, the auction verifies each bid opening but explicitly acknowledges non-reveal; the coin-flip exercise makes Bob commit a bit before Alice chooses hers, then tests honest opening, a rejected changed opening, and selective withholding. A four-case table shows that opening only on result 0 aborts two of four uniformly chosen bit pairs; the display records aborts separately from completed flips. Unit and browser tests cover these outcomes.
 
 ## What Can Go Wrong
 - Reusing or exposing the blinding factor r breaks hiding, because anyone with r can recompute and test candidate messages.
@@ -28,20 +28,36 @@ The demo walks through six exhibits. The commit/open exhibit lets you **reveal a
 - Invalid or inconsistent curve arithmetic in Pedersen implementations can produce incorrect verification outcomes, because commitment equations rely on exact group operations.
 
 
-## Attack Challenge
+## Challenge
 
-Students write their own attack on hiding in JavaScript, in the shared Crypto
-Lab student runner (`crypto-lab-hidden-bit`, pinned at a reviewed commit). The
-program names two messages, sees the commitment to one of them, and guesses
-which. A game is won when the guess is right; a program that only guesses wins
-1/2 of the games on average.
+Students write their own attack on hiding in Python, on the page itself. The
+last exhibit runs `adversary(oracle) -> int` in the shared Crypto Lab runner
+(`crypto-lab-hidden-bit`, release `2026.12.10.1`, pinned at a reviewed commit)
+with self-hosted Pyodide `314.0.8`. Python loads only when the student presses
+Run or Step one. The program names two messages, sees the commitment to one of
+them, and guesses which. A game is won when the guess is right; a program that
+only guesses wins 1/2 of the games on average.
 
 - **No blinder, SHA-256(m):** recomputing the hash wins every game.
 - **One-byte blinder, SHA-256(r ‖ m):** searching all 256 blinders wins every game.
-- **32-byte blinder, SHA-256(r ‖ m):** the same search wins 1/2 of the games on average (computational hiding).
+- **32-byte blinder, SHA-256(r ‖ m):** the same search wins 1/2 of the games on average. This hiding is computational and rests on an assumption about SHA-256.
 - **Pedersen control, r·G + m·H:** every program wins 1/2 of the games on average (perfect hiding).
 
-The game, the predictions and the checker's 22 tested mutations are in
+Each game allows one `challenge` call, at most 512 `hash` calls and 4 seconds.
+The page also offers the games as a Python kit, `commit-gate-python-kit.zip`,
+from the folder [python](python/README.md). It needs Python 3.9 or newer and
+nothing else.
+
+```bash
+cd python
+python3 run_game.py starters/adversary.py --mode unsalted
+python3 -m unittest discover -s tests
+```
+
+`npm test` runs the unit tests and the kit's 27 tests, so it needs `python3`.
+`npm run test:student-mutations` checks that 25 deliberate mistakes in the game
+are all caught, and `npm run test:a11y` runs the browser tests. The game, the
+predictions and the checks are in
 [docs/attack-challenge.md](docs/attack-challenge.md).
 
 ## Sources

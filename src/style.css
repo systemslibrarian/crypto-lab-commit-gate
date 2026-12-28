@@ -134,15 +134,16 @@ body {
 .cl-hero-sub,.cl-hero-why-text{color:var(--ink);}
 @media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-why{flex-basis:auto;width:100%;}.cl-hero-main{flex-basis:auto;min-width:0;}}
 
-/* The Challenge callout, directly under the hero (as in Hidden Bit). */
-.challenge-callout {
+/* The Challenge callout, directly under the hero (as in Hidden Bit). The shared panel styles
+   have their own .challenge-callout; the extra .shell keeps this lab's spacing and color. */
+.shell > .challenge-callout {
   margin: 0;
   padding: 0.65rem 1rem;
   border: 1px solid var(--brand);
   border-radius: 0.4rem;
 }
 
-.challenge-callout a {
+.shell > .challenge-callout a {
   color: var(--brand);
 }
 
@@ -200,7 +201,7 @@ body {
 
 /* Strip targets stop just under the sticky top bar. */
 .shell > .exhibit[id],
-#attack-challenge {
+#challenge {
   scroll-margin-top: 5rem;
 }
 
@@ -961,9 +962,10 @@ html[data-theme='dark'] .hv-key-c2 {
   }
 }
 
-/* Student Attack Challenge: the runner reads --student-* tokens; map them onto this lab's palette.
+/* The Challenge: the runner reads --student-* tokens; map them onto this lab's palette.
    It sits beside #app, outside <main>, in the page column. */
-#attack-challenge.student-workspace {
+#challenge.student-workspace {
+  --accent: var(--brand); /* the shared badges and focus lines read --accent */
   --student-bg: var(--paper);
   --student-bg-raised: var(--card);
   --student-surface: var(--card);
@@ -996,17 +998,19 @@ html[data-theme='dark'] .hv-key-c2 {
   background-color: var(--card);
   min-width: 0;
 }
-:where(#attack-challenge.student-workspace) button { min-width: 0; }
+:where(#challenge.student-workspace) button { min-width: 0; }
+/* On a phone the badges wrap onto their own line; keep the goal and the intro clear of them. */
+#challenge .challenge-goal { margin: .6rem 0 .5rem; }
 /* This lab's gate fails on contrast axe cannot decide, and axe cannot decide text over the
    runner's gradient arrow. Use the native select arrow instead, over a solid background. */
-#attack-challenge.student-workspace select { appearance: auto; background-image: none; }
+#challenge.student-workspace select { appearance: auto; background-image: none; }
 /* The page draws inline code as a chip. Inside the panel that chip broke up the worked attack
    line by line and boxed every value of the game record: show both as plain code text. */
-#attack-challenge pre code,
-#attack-challenge .student-query code { padding: 0; border: 0; border-radius: 0; background: none; font-size: inherit; }
+#challenge pre code,
+#challenge .student-query code { padding: 0; border: 0; border-radius: 0; background: none; font-size: inherit; }
 /* Many code fonts join -> <= === into one sign that a beginner cannot type. */
-#attack-challenge,
-#attack-challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+#challenge,
+#challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
 
 /* The end of the page: Further reading, Related demos, then the verse, in the page column. */
 #further-reading,

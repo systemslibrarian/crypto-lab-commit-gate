@@ -2,7 +2,25 @@ import { describe, expect, it } from 'vitest';
 import { brokenCommitNoBlinding, bytesToHex, commitHash } from './hashcommit';
 import { commitPedersen } from './pedersen';
 import { createHidingChallenge, HASH_LIMIT, MODES, messageScalar, pointEncoding, type HidingMode, type HidingPlatform } from './hiding-challenge';
-import { RECOMPUTE_ATTACK, SALT_SEARCH_ATTACK } from './student-challenge';
+
+/**
+ * The two worked Python programs, line by line in TypeScript, so that this file can measure them
+ * against the page's own game. python/solutions/ holds the Python; the kit's tests and the browser
+ * tests run that Python itself.
+ */
+type Oracles = Awaited<ReturnType<typeof createHidingChallenge>>['oracles'];
+type Program = (oracle: Oracles) => Promise<0 | 1>;
+const recompute: Program = async (oracle) => {
+  const { commitment } = await oracle.challenge({ m0: 'yes', m1: 'no' }) as { commitment: string };
+  return commitment === await oracle.hash(enc('yes')) ? 0 : 1;
+};
+const blinderSearch: Program = async (oracle) => {
+  const { commitment } = await oracle.challenge({ m0: 'yes', m1: 'no' }) as { commitment: string };
+  for (let number = 0; number < 256; number++) {
+    if (await oracle.hash(Uint8Array.of(number, ...enc('yes'))) === commitment) return 0;
+  }
+  return 1;
+};
 
 function seeded(seed: number): HidingPlatform {
   let a = seed >>> 0;
@@ -21,16 +39,15 @@ function scripted(...chunks: number[][]): HidingPlatform {
   return { randomBytes: (n) => { const c = chunks.shift(); if (!c || c.length !== n) throw new Error(`script wanted ${n}`); return Uint8Array.from(c); } };
 }
 
-const compile = (src: string) => new Function(`${src}\nreturn attack;`)() as (o: unknown) => Promise<0 | 1>;
 const enc = (s: string) => new TextEncoder().encode(s);
 
-async function play(mode: HidingMode, src: string, seed: number): Promise<boolean> {
+async function play(mode: HidingMode, program: Program, seed: number): Promise<boolean> {
   const game = await createHidingChallenge(mode, seeded(seed));
-  return (await game.finish(game.parseResult(await compile(src)(game.oracles)))).won;
+  return (await game.finish(game.parseResult(await program(game.oracles)))).won;
 }
-async function wins(mode: HidingMode, src: string, games: number, seed0: number): Promise<number> {
+async function wins(mode: HidingMode, program: Program, games: number, seed0: number): Promise<number> {
   let w = 0;
-  for (let i = 0; i < games; i++) if (await play(mode, src, seed0 + i)) w++;
+  for (let i = 0; i < games; i++) if (await play(mode, program, seed0 + i)) w++;
   return w;
 }
 const S32 = (v: number) => new Array(32).fill(v);
@@ -68,10 +85,20 @@ describe('hiding challenger', () => {
     await expect(game.oracles.hash(new Uint8Array([1]))).rejects.toThrow('This game commits once.');
   });
 
+  it('a caught oracle error still ends the game: even the right guess is not scored', async () => {
+    for (const bit of [0, 1] as const) {
+      const game = await createHidingChallenge('unsalted', scripted([bit], S32(1), S32(2)));
+      await game.oracles.challenge({ m0: 'a', m1: 'b' });
+      await game.oracles.hash(new Uint8Array(65)).catch(() => undefined);
+      expect(() => game.parseResult(bit)).toThrow('hash accepts at most 64 bytes.');
+      expect(() => game.finish(bit)).toThrow('hash accepts at most 64 bytes.');
+    }
+  });
+
   it('refuses malformed message pairs with exact messages', async () => {
     const cases: [unknown, string][] = [
-      [null, 'challenge expects { m0, m1 }.'],
-      [['a', 'b'], 'challenge expects { m0, m1 }.'],
+      [null, 'challenge expects one dict: {"m0": ..., "m1": ...}.'],
+      [['a', 'b'], 'challenge expects one dict: {"m0": ..., "m1": ...}.'],
       [{ m0: 'a', m1: 2 }, 'm0 and m1 must be strings.'],
       [{ m0: '', m1: 'b' }, 'Each message must be 1 to 31 UTF-8 bytes.'],
       [{ m0: 'a', m1: 'b'.repeat(32) }, 'Each message must be 1 to 31 UTF-8 bytes.'],
@@ -94,7 +121,7 @@ describe('hiding challenger', () => {
     for (let i = 0; i < HASH_LIMIT; i++) await g2.oracles.hash(Uint8Array.of(i & 0xff));
     await expect(g2.oracles.hash(new Uint8Array(1))).rejects.toThrow(`This game allows at most ${HASH_LIMIT} hash calls.`);
     const g3 = await createHidingChallenge('short-salt', seeded(8));
-    await expect(g3.oracles.hash([121, 101, 115])).rejects.toThrow('hash expects a Uint8Array.');
+    await expect(g3.oracles.hash([121, 101, 115])).rejects.toThrow('hash expects bytes.');
   });
 
   it('draws one byte for the bit and a fresh blinder of the stated size for each world', async () => {
@@ -156,22 +183,22 @@ describe('hiding challenger', () => {
 
 describe('worked programs', () => {
   it('recompute wins every game against an unsalted commitment', async () => {
-    expect(await wins('unsalted', RECOMPUTE_ATTACK, 20, 100)).toBe(20);
+    expect(await wins('unsalted', recompute, 20, 100)).toBe(20);
   });
   it('salt search wins every game against a one-byte blinder', async () => {
-    expect(await wins('short-salt', SALT_SEARCH_ATTACK, 20, 200)).toBe(20);
+    expect(await wins('short-salt', blinderSearch, 20, 200)).toBe(20);
   });
   // 1/2 over 200 games: sd ≈ 7.1, so a 4-sd band is 72..128.
   it('recompute falls to 1/2 against a one-byte blinder', async () => {
-    const w = await wins('short-salt', RECOMPUTE_ATTACK, 200, 300);
+    const w = await wins('short-salt', recompute, 200, 300);
     expect(w).toBeGreaterThanOrEqual(72); expect(w).toBeLessThanOrEqual(128);
   });
   it('salt search falls to 1/2 against a 32-byte blinder', async () => {
-    const w = await wins('salted', SALT_SEARCH_ATTACK, 200, 400);
+    const w = await wins('salted', blinderSearch, 200, 400);
     expect(w).toBeGreaterThanOrEqual(72); expect(w).toBeLessThanOrEqual(128);
   });
   it('recompute falls to 1/2 against Pedersen', async () => {
-    const w = await wins('pedersen', RECOMPUTE_ATTACK, 100, 500);
+    const w = await wins('pedersen', recompute, 100, 500);
     // 100 games: sd = 5, 4-sd band 30..70.
     expect(w).toBeGreaterThanOrEqual(30); expect(w).toBeLessThanOrEqual(70);
   });
