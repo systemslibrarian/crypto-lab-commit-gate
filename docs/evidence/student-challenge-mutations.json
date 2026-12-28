@@ -1,15 +1,15 @@
 {
-  "recordedAt": "2026-12-28T16:24:31.411Z",
+  "recordedAt": "2026-12-28T16:43:39.312Z",
   "baselinePassed": 20,
   "baselineBuildPassed": true,
   "baselineBundle": {
-    "file": "index-DzVl8ZMz.js",
-    "sha256": "1ad0808bace1ad67c92508efeed3ada5270ef1d653da9a2e5b8a4b1959b9be7a"
+    "file": "index-AZi0rhAr.js",
+    "sha256": "74c431c55506e27f14ed437bdd0c5564beb8326c2623cb7342722721edf9e7a5"
   },
   "validationCommand": "npm run build",
   "sources": {
     "src/hiding-challenge.ts": "4ea1592de425d5b68116c8ab7ccb02ca3fd2de640171ebf98b3207578fac25a5",
-    "src/student-challenge.ts": "d6457d78365fd973bceefb8b52cd78dd04ee24a0b1e72f53aeb98b1141532de8"
+    "src/student-challenge.ts": "134d2b3b1970596e7ab7b07d213fa831c3192d11153358bbe1e6dd2c8abafcbe"
   },
   "testsSha256": {
     "src/hiding-challenge.test.ts": "5b13a8f959f461767790df7afbabc8b4d424b0b4c0b4195dfca97e6f819d21a5",
@@ -25,7 +25,7 @@
       "name": "inverted scorer",
       "owner": "hiding challenger commits to m_b with the exhibit’s own constructions, for the bit drawn from one random byte",
       "failureMessages": [
-        "AssertionError: expected false to be true // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-MSpYmV/src/hiding-challenge.test.ts:72:57\n    at async file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected false to be true // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-t00Lbd/src/hiding-challenge.test.ts:72:57\n    at async file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "worked programs recompute wins every game against an unsalted commitment",
@@ -34,8 +34,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-CTOmUSlT.js",
-        "sha256": "0c0748c627e463967982322862b37d303b3928f5c4af8b6f50c952822fd6d53e"
+        "file": "index-C-wY0Dyn.js",
+        "sha256": "8e57c60d76a11bc855930bf2b2ef00e7557d68f3fbba66f45cade42d371e1d34"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "459f2e2a7f8d28f3a4e3643c7ea3737841992af30caef7fc6d277510d8ac71d9"
@@ -46,7 +46,7 @@
       "name": "reversed worlds",
       "owner": "hiding challenger commits to m_b with the exhibit’s own constructions, for the bit drawn from one random byte",
       "failureMessages": [
-        "AssertionError: expected '9390298f3fb0c5b160498935d79cb139aef28…' to be '8a798890fe93817163b10b5f7bd2ca4d25d84…' // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-MSpYmV/src/hiding-challenge.test.ts:61:28\n    at async file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected '9390298f3fb0c5b160498935d79cb139aef28…' to be '8a798890fe93817163b10b5f7bd2ca4d25d84…' // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-t00Lbd/src/hiding-challenge.test.ts:61:28\n    at async file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "worked programs recompute wins every game against an unsalted commitment",
@@ -55,8 +55,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-CQauJNtX.js",
-        "sha256": "7f3c52ebbfbfa6499a6ba350e8e571b8f1253124e8979444756fc1cab7d35e07"
+        "file": "index-D1aoLZvm.js",
+        "sha256": "a0bb9b952f5db7eae4309d8e1cec674d6eb5caa28fecc72397ccf068d3204959"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "d27138e66cced7726244d16b1ff95492b9dc976611d35f5c7f0f5f56fe0ccf3b"
@@ -67,7 +67,7 @@
       "name": "fixed challenge bit",
       "owner": "hiding challenger commits to m_b with the exhibit’s own constructions, for the bit drawn from one random byte",
       "failureMessages": [
-        "AssertionError: expected '9390298f3fb0c5b160498935d79cb139aef28…' to be '8a798890fe93817163b10b5f7bd2ca4d25d84…' // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-MSpYmV/src/hiding-challenge.test.ts:61:28\n    at async file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected '9390298f3fb0c5b160498935d79cb139aef28…' to be '8a798890fe93817163b10b5f7bd2ca4d25d84…' // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-t00Lbd/src/hiding-challenge.test.ts:61:28\n    at async file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "hiding challenger draws every game from crypto randomness when no platform is injected",
@@ -78,8 +78,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-BFumLSiF.js",
-        "sha256": "aab969acb145595e9222f8938c1fb8da38bf752aa2826ad1fa47c07e5d71cfd5"
+        "file": "index-BXWv2Spk.js",
+        "sha256": "b4eee14750f18fa7a63c410f7e3d9b1784f5abcfebfdfe13d5fc49d26e4547b6"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "a943f11ade9e93ab1f08c41367d7b1cb57a01f17c8e885727e62111a7836480d"
@@ -90,14 +90,14 @@
       "name": "both worlds share one blinder",
       "owner": "hiding challenger commits to m_b with the exhibit’s own constructions, for the bit drawn from one random byte",
       "failureMessages": [
-        "AssertionError: expected '44a945ee83fefa37ba18a0544a1eec1f0ce8d…' to be 'c70660b705fe5e70f6d4a7b060030cd2f741e…' // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-MSpYmV/src/hiding-challenge.test.ts:64:28\n    at async file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected '44a945ee83fefa37ba18a0544a1eec1f0ce8d…' to be 'c70660b705fe5e70f6d4a7b060030cd2f741e…' // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-t00Lbd/src/hiding-challenge.test.ts:64:28\n    at async file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-DfEjgVo7.js",
-        "sha256": "256a2debdb6ab8f9dd2777eda88f656986fb498ad979ff3162258576b62e41b0"
+        "file": "index-DIorGuQQ.js",
+        "sha256": "7f63a7a4a59932f4a76ed2071033aa2c5d2cdc1b20062239a673dfffd1f6848a"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "acaea209bf20447330fb47978ef89c0a9a85c79289d2c61f89c084e6c09c27c6"
@@ -108,7 +108,7 @@
       "name": "unsalted exercise is salted",
       "owner": "hiding challenger commits to m_b with the exhibit’s own constructions, for the bit drawn from one random byte",
       "failureMessages": [
-        "AssertionError: expected 'd2841d49e36bdbee3c5ea27478eb9ef8c73c4…' to be '8a798890fe93817163b10b5f7bd2ca4d25d84…' // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-MSpYmV/src/hiding-challenge.test.ts:61:28\n    at async file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 'd2841d49e36bdbee3c5ea27478eb9ef8c73c4…' to be '8a798890fe93817163b10b5f7bd2ca4d25d84…' // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-t00Lbd/src/hiding-challenge.test.ts:61:28\n    at async file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "hiding challenger draws every game from crypto randomness when no platform is injected",
@@ -117,8 +117,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-Cu9HIECN.js",
-        "sha256": "1a6b6153319cf770f3a8c143738b579b9c9f0ea6ccf870ccd48f01b18a57b325"
+        "file": "index-1T6M1lRA.js",
+        "sha256": "e1e88901d309225a38a43ed6622709466d488a352083808ec322d3ecb66da3a8"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "8d701a77310d8a51fa233850c3436675249f75c48695f51ed63008fc8654aec0"
@@ -129,14 +129,14 @@
       "name": "Pedersen encoding drops its prefix",
       "owner": "hiding challenger encodes Pedersen messages injectively, even with a leading NUL",
       "failureMessages": [
-        "AssertionError: expected 97n not to be 97n // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-MSpYmV/src/hiding-challenge.test.ts:77:41\n    at file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run."
+        "AssertionError: expected 97n not to be 97n // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-t00Lbd/src/hiding-challenge.test.ts:77:41\n    at file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run."
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-KZBB4rfT.js",
-        "sha256": "67a063ddc33dd750f82eb71effa19c83381f08c5d7ae75c368b8a5b86e0a3be0"
+        "file": "index-DO6DHWKn.js",
+        "sha256": "ee910fb72a5e418127b00990788203e2855bab701da1f69ad6050f9805f5ee8c"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "e28edb5c80957a90727b200586592a9431d5c1964970c9d80a45f826d294ff4d"
@@ -153,8 +153,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-BxguA7kY.js",
-        "sha256": "2cd3935cd918f89285c8e43a0b26ad9c14d70796ab41efeda002bf658ad97540"
+        "file": "index-C7i6j1nz.js",
+        "sha256": "f2cdc8506008ba80d41440981df36c915e1247f4c3b1e5d0f268c507b248cb50"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "b5c96dc6327784a95b4a9d77f4f43205296a373b143fe281f921b3d2ebc896c1"
@@ -174,8 +174,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-aK1D5Mil.js",
-        "sha256": "2ad60fc2d120dcdfa2242b6f2af48a09ecc19fb28ec4a2d1c6ce8178b9257aec"
+        "file": "index-DSk1FTtM.js",
+        "sha256": "e24f13f076719535347019172df68c998047ad338d99919d38b1ffcd58139f0f"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "d1e949e06a687f4b51f5f3f768f18e805805551f5b7e1692a4878cce751babd1"
@@ -192,8 +192,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-BVMli9Rg.js",
-        "sha256": "2e81ac3436f592e41f1dd7619c55b84776550d3d55001053ee0a2db334020486"
+        "file": "index-CQcWSe2T.js",
+        "sha256": "342b01d46f6736781216c38fecbf9aec1d9b66edf45286db452529ab73ca5fa5"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "3570df1ed3e460d8b2c00e823e7dc755891c0da0dcf7c92f9e0b97eaa8231232"
@@ -212,8 +212,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-Cf85eO8y.js",
-        "sha256": "02e7bdff9b3d91d3cfa6639cb578858ee556828493f9b5e44185b5140f700e19"
+        "file": "index-8nPTcQ5z.js",
+        "sha256": "6804ca96f82be5891b6dff9d3a90fd94554895e4e0ceba65aa0c54a6b505a21b"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "3a4db966694633011e8f753ea5f0ac5be7d1fa031dc4d6a4bd63ba6582f09e23"
@@ -230,8 +230,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-cOZDGotH.js",
-        "sha256": "be67c386a02b0386801e73849f152a30c519eb9cac0c8c4b0bd059acbe797906"
+        "file": "index-G-tCbFwn.js",
+        "sha256": "f100e7aa1d0a4bcb859bb19672266d19b5c3fc537a43586e1a91596142bfd596"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "38ac5f04709e543ea49578aec4fcad470a8705a51cd487481a7e53d1b42d69b0"
@@ -250,8 +250,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-FSJTuvK8.js",
-        "sha256": "0c3c8ed90d3a9544bf4d1320f984bcde7dd9a26366ddd4e153becb46de391ff0"
+        "file": "index-MKU_4LyO.js",
+        "sha256": "fdce3785edf5f03998068b9bc8e66151e668d4f5bece6d88f6a6256334c2be0f"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "7ffcbbfda3a2297de4ac0b3b67f1ce2fc646454410957bcd41e20bd42bbafefd"
@@ -268,8 +268,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-D5Zoe2da.js",
-        "sha256": "13ee0525875d3e2643317f9199781f6cd724a631a45784286f8358a5a4c19629"
+        "file": "index-CkAIb1Yh.js",
+        "sha256": "6f04f15cbda6e91d7b52ea2db70d943d2eb85f304f85567241868105580f14d4"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "fd44562e37f33dc3fff3e6c76a8cc622a116825d7499421de5608bf3cd92cbd5"
@@ -286,8 +286,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-CISymltr.js",
-        "sha256": "05386a98c7e78723e7e2831be1cf1f1213f8ad3655de64974542978b4108ef28"
+        "file": "index-pX_bw3V-.js",
+        "sha256": "356a4cccabcea5e87d660a52a8bef0cd559a5aa41b9340282ae6ad61a397e0d2"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "20c65f729ca95220417d62a7afc0cc4d6b673869e86ee099023de26138be6879"
@@ -304,8 +304,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-ip9dl5ac.js",
-        "sha256": "38938258715625466abd6e5b48fff18ce5affa40448cbb235d157988747e3b2d"
+        "file": "index-qyn3q6Ng.js",
+        "sha256": "6a9e6fb95de613471cec420447356543e6baefcbbe98202a7a46b5d7fc14b523"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "bad299759c0f19b1351cfa16aa1f8e44fc11c91287c6c2d1216f29020c7e6436"
@@ -322,8 +322,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-Cg2u9rKM.js",
-        "sha256": "5d32606248df5d7b69a9d2281a3008a8899088bf1ec7c150680939a4acbf3d01"
+        "file": "index-DD9-CgpO.js",
+        "sha256": "03e48cc983bed36e09434049f51dbd5d92e49bf121ff006696acd906d57b036c"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "1ef7a4e4564fe70b2ab0fa9d2e8661503b7dcaf4d7fafc5710e4abd14f466298"
@@ -340,8 +340,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-D19JSpIh.js",
-        "sha256": "678b9d5e2e249cbad14a0947f38964bb43baaca40dbb6dd4c9444e58a181b4cb"
+        "file": "index-B1AAigbG.js",
+        "sha256": "935b04dbf50e492789499ff55aa5d07f3a896d2a5d856ae7da8033227e6f0e71"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "5d3a13cdccb702f2bdf04c931f2d3a082d756664f1c76538a1a9366931f99d58"
@@ -358,8 +358,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-B8noqgBY.js",
-        "sha256": "e669f122441c0ec196540419aa52a97907967995ac3dec93bd4db7ff35d97f05"
+        "file": "index-fub_7l6c.js",
+        "sha256": "0f80d5e33a70663412b3b164b4b9ab21d7c9a19040bbe7df2629a9d61c2b9be3"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "07b02d25d485d009fa494d9e0e58be65c9a41dfca43e9f5bfc099cfb2d3fdf9a"
@@ -370,7 +370,7 @@
       "name": "one-byte blinder grows to two bytes",
       "owner": "hiding challenger draws one byte for the bit and a fresh blinder of the stated size for each world",
       "failureMessages": [
-        "AssertionError: short-salt: expected [ 1, 2, 2 ] to deeply equal [ 1, 1, 1 ]\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-MSpYmV/src/hiding-challenge.test.ts:133:27\n    at async file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: short-salt: expected [ 1, 2, 2 ] to deeply equal [ 1, 1, 1 ]\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-t00Lbd/src/hiding-challenge.test.ts:133:27\n    at async file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "hiding challenger commits to m_b with the exhibit’s own constructions, for the bit drawn from one random byte",
@@ -380,8 +380,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-Cd5I5vOg.js",
-        "sha256": "18cb46e43582683fd8d2d1ee83b2b749b9acced55c6fc7443b79c8b7be43c184"
+        "file": "index-DIf33MpC.js",
+        "sha256": "2b5cdd97157cfca0e8ee9ca5074142a73a9982d7b9433678204eee5b9d7e032e"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "76e4c5997bc92e771fc9054c0f103a4860b4ea5f8390a0133feaad2eea908445"
@@ -392,7 +392,7 @@
       "name": "32-byte blinder shrinks to one byte",
       "owner": "hiding challenger draws one byte for the bit and a fresh blinder of the stated size for each world",
       "failureMessages": [
-        "AssertionError: unsalted: expected [ 1, 1, 1 ] to deeply equal [ 1, 32, 32 ]\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-MSpYmV/src/hiding-challenge.test.ts:133:27"
+        "AssertionError: unsalted: expected [ 1, 1, 1 ] to deeply equal [ 1, 32, 32 ]\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-t00Lbd/src/hiding-challenge.test.ts:133:27"
       ],
       "otherFailures": [
         "hiding challenger commits to m_b with the exhibit’s own constructions, for the bit drawn from one random byte",
@@ -403,8 +403,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-ChVZb8HV.js",
-        "sha256": "d42a5b82314168fd23dc7ef877685d1092488f416958101490813c73c02d3929"
+        "file": "index-lvxvSa32.js",
+        "sha256": "ad46072078c5544d70ac275ab207b20181c92b9f507c58aba29e682321f60fd7"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "338ccad694be19315abd17bd378fe1e5af50a173c31ca16719900c47f809d64a"
@@ -415,14 +415,14 @@
       "name": "game randomness is all zeros",
       "owner": "hiding challenger draws every game from crypto randomness when no platform is injected",
       "failureMessages": [
-        "AssertionError: expected 1 to be 2 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-MSpYmV/src/hiding-challenge.test.ts:145:27\n    at async file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 1 to be 2 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-t00Lbd/src/hiding-challenge.test.ts:145:27\n    at async file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-CRX0KjOI.js",
-        "sha256": "1dc82474ba4cd53ddb2e40fec495728828e62c6f8d499711e297c70038e7612c"
+        "file": "index-CJektJ7z.js",
+        "sha256": "09ee599c2cb7b95555543b3265085fd861916ec83de430b213e49049e2f70e46"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "3a21c40adc25c15b2c6dfb25cebebcb6a2b7b2426e936308a127922cc6c977ac"
@@ -439,8 +439,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-CRvCfZ9N.js",
-        "sha256": "16a36efa927fbd8713a35ef15d3fb9fb616fd2832298aa0d72be97a7edc050a5"
+        "file": "index-Bgvu8jT-.js",
+        "sha256": "32a32755548791d8c63efc315fcb1cc9fb25f919f7f03bed06297af86d9967a2"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "45e837a004d3c2db53b401dc700d24ad2236952a50ea94eb14bd7caa2ae55166"
@@ -451,17 +451,17 @@
       "name": "32-byte exercise plays the one-byte game",
       "owner": "the Python Challenge panel each exercise plays its own construction",
       "failureMessages": [
-        "AssertionError: expected { 'hide-unsalted': 'unsalted', …(3) } to deeply equal { 'hide-unsalted': 'unsalted', …(3) }\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-MSpYmV/src/student-challenge.test.ts:21:20\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected { 'hide-unsalted': 'unsalted', …(3) } to deeply equal { 'hide-unsalted': 'unsalted', …(3) }\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-t00Lbd/src/student-challenge.test.ts:21:20\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-C_L9_Zu4.js",
-        "sha256": "46b2742dbd8efba59a66d977769c797e5751f4c6de27776ce336bea115293553"
+        "file": "index-BMZgv7mr.js",
+        "sha256": "b6a96f417ce21abbdc087964f13895c6affcd858286de31e4b599003e7071ed6"
       },
       "mutatedSha256": {
-        "src/student-challenge.ts": "911ba105e70e80375c75f80e8612bcad98a013763ad58fa53970f5d626d17f0c"
+        "src/student-challenge.ts": "17c3080d2a9830d5fb565fddba49afa9bc2b71f71849e7d08d9aa4a139246c06"
       },
       "killed": true
     },
@@ -469,17 +469,17 @@
       "name": "Pedersen exercise plays the 32-byte game",
       "owner": "the Python Challenge panel each exercise plays its own construction",
       "failureMessages": [
-        "AssertionError: expected { 'hide-unsalted': 'unsalted', …(3) } to deeply equal { 'hide-unsalted': 'unsalted', …(3) }\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-MSpYmV/src/student-challenge.test.ts:21:20\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected { 'hide-unsalted': 'unsalted', …(3) } to deeply equal { 'hide-unsalted': 'unsalted', …(3) }\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-t00Lbd/src/student-challenge.test.ts:21:20\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-f-BISTWe.js",
-        "sha256": "dd4ac69d81384be241aa96b38b2b5a25bcec35e7e350a6858dede8686d9035df"
+        "file": "index-b2mJ6iZ7.js",
+        "sha256": "c143d971e02d122e824bb12d401986be7c4b53a7a4f2d2bf9e80751874fa3a2e"
       },
       "mutatedSha256": {
-        "src/student-challenge.ts": "ed8c76960c211f233473d838da25bb8340194c58154f77d3417a0ff339ce845f"
+        "src/student-challenge.ts": "85cb50d9d72d9f66c797523e4fa1f1cbcf8e05a1a5c55a1d523b4b1da091d759"
       },
       "killed": true
     },
@@ -487,14 +487,14 @@
       "name": "world-dependent error message",
       "owner": "hiding challenger both worlds give identical representations and identical exact errors",
       "failureMessages": [
-        "AssertionError: unsalted: expected 2 to be 1 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-MSpYmV/src/hiding-challenge.test.ts:179:33\n    at async file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: unsalted: expected 2 to be 1 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/commit-gate-challenge-mutations-t00Lbd/src/hiding-challenge.test.ts:179:33\n    at async file:///private/tmp/claude-501/s/639213587187/scratchpad/sixrec/commit-gate/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "index-DroYod42.js",
-        "sha256": "7e0d4ad79e0f6c0aa9e59a49474d70582b5498aa4c0bd90c75def58d4d08a3f7"
+        "file": "index-C8Bhmuc_.js",
+        "sha256": "498926873d14c20346d3574a5a0b36d6db16abdcea7981b0681023231181501c"
       },
       "mutatedSha256": {
         "src/hiding-challenge.ts": "4193ea29ac68debdc837f82746dd7ae16b5e0526db9186433a84761f7af80474"
@@ -504,8 +504,8 @@
   ],
   "restoredPassed": 20,
   "restoredBundle": {
-    "file": "index-DzVl8ZMz.js",
-    "sha256": "1ad0808bace1ad67c92508efeed3ada5270ef1d653da9a2e5b8a4b1959b9be7a"
+    "file": "index-AZi0rhAr.js",
+    "sha256": "74c431c55506e27f14ed437bdd0c5564beb8326c2623cb7342722721edf9e7a5"
   },
   "restored": true,
   "allKilled": true

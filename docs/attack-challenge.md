@@ -22,10 +22,11 @@ program is a Python function, `adversary(oracle) -> int`.
 4. The program returns its guess, 0 or 1. `True` counts as 1 and `False` as 0.
    The game is won when the guess equals b.
 
-The first error stops the batch, even when the program catches it: a malformed
-request, a second `challenge` call, a 513th `hash` call, an answer other than 0
-or 1, an exception, or a game that takes more than 4 seconds. A stopped game is
-counted as an error, never as a loss.
+The first error stops the batch: a malformed request, a second `challenge` call,
+a 513th `hash` call, an answer other than 0 or 1, an exception that the program
+does not catch, or a game that takes more than 4 seconds. A refused oracle call
+stops it even when the program catches the error. A stopped game is counted as
+an error, never as a loss.
 
 | Exercise | Commitment | `--mode` in the kit |
 |---|---|---|

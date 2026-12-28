@@ -232,6 +232,28 @@ test.describe('Python Challenge', () => {
     expect([(await guesses(page, 0))[0], (await guesses(page, 1))[0]]).toEqual([0, 0]);
   });
 
+  test('only a refused oracle call stays final when the program catches the error, and the rules say so', async ({ page }) => {
+    await boot(page);
+    await select(page, 'hide-unsalted');
+    const caught = (line: string): string => `try:\n    ${line}\nexcept Exception:\n    pass\n`;
+    const recompute = 'game = oracle.challenge({"m0": "yes", "m1": "no"})\nreturn 0 if game["commitment"] == oracle.hash(b"yes") else 1';
+    // The program's own exceptions stop nothing once it catches them: every game is still played and won.
+    for (const line of ['int("not a number")', '{}["missing"]', '1 / 0', 'raise ValueError("student boom")']) {
+      await write(page, program(caught(line) + recompute));
+      expect(await runBatch(page, 10), line).toBe(10);
+    }
+    // The same program with a refused oracle call in the try block is stopped.
+    for (const [line, words] of [
+      ['oracle.challenge("yes")', 'challenge expects one dict'],
+      ['[oracle.hash(b"yes") for _ in range(513)]', 'This game allows at most 512 hash calls.'],
+    ]) await expectStopped(page, program(caught(line) + recompute), words);
+    // The page and the worksheet state exactly that.
+    const rule = 'The first error stops the batch: a malformed request, a second challenge call, a 513th hash call, an answer other than 0 or 1, an exception that your program does not catch, or a game that takes more than 4 seconds. A refused oracle call stops it even when your program catches the error.';
+    await expect(page.locator('.student-game-rule')).toContainText(rule);
+    const worksheet = readFileSync(new URL('../docs/attack-challenge.md', import.meta.url), 'utf8');
+    expect(worksheet.replace(/`/g, '').replace(/\s+/g, ' ')).toContain(rule.replaceAll('your program', 'the program'));
+  });
+
   test('an endless loop is stopped, and the next run works', async ({ page }) => {
     await boot(page);
     await select(page, 'hide-unsalted');
