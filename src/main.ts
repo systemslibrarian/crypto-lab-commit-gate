@@ -91,6 +91,7 @@ type State = {
   e4Homomorphic: Verdict;
   e4Viz: { m1: number; m2: number } | null;
   hidingContrast: 'normal' | 'infinite' | null;
+  pedersenDrafts: { m1: string; m2: string };
   auctionDrafts: Record<Bidder, string>;
   auctionBusy: boolean;
   auctionCommitted: AuctionEntry[];
@@ -118,6 +119,7 @@ const state: State = {
   e4Homomorphic: pending('Commit two values and check the homomorphic sum.'),
   e4Viz: null,
   hidingContrast: null,
+  pedersenDrafts: { m1: '12', m2: '31' },
   auctionDrafts: { Alice: '23', Bob: '31', Carol: '28' },
   auctionBusy: false,
   auctionCommitted: [],
@@ -340,7 +342,7 @@ ${EXHIBIT_STRIP}
         <p>
           Alice seals a value for Bob with <code>C = SHA-256(r ‖ m)</code>, publishes <code>C</code>, then later
           reveals <code>(m, r)</code>. Bob re-hashes and checks. <strong>Try opening to a different message</strong>
-          than you committed — watch Bob reject it. That rejection <em>is</em> the binding property.
+          than you committed — watch Bob reject it. That rejection is consistent with binding: this altered opening fails. Binding itself means that finding <em>any</em> two different valid openings of one commitment is computationally hard.
         </p>
         <p class="equation">C = SHA-256( r ‖ m )</p>
         <div class="controls-grid">
@@ -448,10 +450,10 @@ ${EXHIBIT_STRIP}
         </div>
         <div class="controls-grid">
           <label for="e4-m1">m₁
-            <input id="e4-m1" type="number" value="12" min="0" />
+            <input id="e4-m1" type="number" value="${escapeHtml(state.pedersenDrafts.m1)}" min="0" />
           </label>
           <label for="e4-m2">m₂
-            <input id="e4-m2" type="number" value="31" min="0" />
+            <input id="e4-m2" type="number" value="${escapeHtml(state.pedersenDrafts.m2)}" min="0" />
           </label>
         </div>
         <div class="button-row">
@@ -625,7 +627,7 @@ const bindEvents = (): void => {
       ? {
           kind: 'ok',
           headline: 'Bob accepts the opening.',
-          detail: 'SHA-256(r ‖ revealed message) equals the published C. The revealed value is provably the one Alice sealed.',
+          detail: 'SHA-256(r ‖ revealed message) equals the published C, so Bob accepts this opening. Computational binding says a different valid opening should be infeasible to find, not that none can exist.',
           rows: [
             ['Revealed m', revealed],
             ['Recomputed C', truncate(state.hashOpen.commitmentHex, 40)]
@@ -785,6 +787,12 @@ const bindEvents = (): void => {
     };
     render(state.e4Homomorphic.headline);
   });
+
+  /* Keep the Pedersen messages across re-renders, so open-then-add uses the values the student set. */
+  for (const key of ['m1', 'm2'] as const) {
+    const input = document.querySelector<HTMLInputElement>(`#e4-${key}`)!;
+    input.addEventListener('input', () => { state.pedersenDrafts[key] = input.value; });
+  }
 
   /* --- Exhibit 5: auction --- */
   for (const name of AUCTION_BIDDERS) {

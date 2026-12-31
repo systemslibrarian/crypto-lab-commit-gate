@@ -440,6 +440,20 @@ test('Exhibit 4 opens a Pedersen commitment to the message the user typed', asyn
   expect(rows['Message scalar m']).toBe('7');
 });
 
+test('Exhibit 4 keeps the student\'s messages between open and add', async ({ page }) => {
+  await page.goto('.');
+  const e4 = exhibit(page, 4);
+  await e4.locator('#e4-m1').fill('7');
+  await e4.locator('#e4-m2').fill('9');
+  await e4.locator('#e4-commit-open').click();
+  await expect(verdictOf(page, 4, 0)).toContainText('Opened m₁ = 7');
+  // Opening re-renders the page; the fields must still hold 7 and 9, not the defaults.
+  await expect(e4.locator('#e4-m1')).toHaveValue('7');
+  await expect(e4.locator('#e4-m2')).toHaveValue('9');
+  await e4.locator('#e4-homomorphic').click();
+  expect(await headlineOf(verdictOf(page, 4, 1))).toMatch(/opens to 7 \+ 9 = 16\.$/);
+});
+
 test('Exhibit 4 adds commitments and both computations land on one point', async ({ page }) => {
   await page.goto('.');
   const e4 = exhibit(page, 4);
